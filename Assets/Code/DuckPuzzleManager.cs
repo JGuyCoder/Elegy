@@ -21,29 +21,33 @@ public class DuckPuzzleManager : MonoBehaviour
         
     }
 
-    public void IncrementCounter()
+    public void IncrementCounter(UnityEngine.InputSystem.InputAction.CallbackContext context)
     {
-        ++count;
-        counterText.text = "Bread: " + count;
+        if (context.performed) {
+            ++count;
+            counterText.text = "Bread: " + count;
+        }
     }
 
-    public void Enter()
+    public void Enter(UnityEngine.InputSystem.InputAction.CallbackContext context)
     {
-        if (count == levels[level])
-        {
-            // The bread number is correct
-            Debug.Log("The duck(s) are happy!");
-        } else if (count > levels[level])
-        {
-            // The ducks are overfed
-            Debug.Log("You are wasting bread.");
-        } else
-        {
-            // The ducks are underfed
-            Debug.Log("The duck(s) are still hungry.");
-        }
+        if (context.performed) {
+            if (count == levels[level])
+            {
+                // The bread number is correct
+                Debug.Log("The duck(s) are happy!");
+            } else if (count > levels[level])
+            {
+                // The ducks are overfed
+                Debug.Log("You are wasting bread.");
+            } else
+            {
+                // The ducks are underfed
+                Debug.Log("The duck(s) are still hungry.");
+            }
 
-        ++level;
-        count = 0;
+            ++level;
+            count = 0;
+        }
     }
 }
