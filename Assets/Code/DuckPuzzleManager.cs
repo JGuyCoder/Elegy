@@ -23,6 +23,7 @@ public class DuckPuzzleManager : MonoBehaviour
     [SerializeField] Sprite toLittle;
     [SerializeField] Sprite justRight;
     [SerializeField] Sprite toMuch;
+    [SerializeField] GameObject borderLine;
     [SerializeField] GameObject duckHolderTemplate;
     [SerializeField] GameObject bigDuck;
     [SerializeField] GameObject regDuck;
@@ -110,6 +111,7 @@ public class DuckPuzzleManager : MonoBehaviour
         float ymax = Camera.main.orthographicSize;
 
         float xstep = 2*xmax/(m_level.groups.Length + 1);
+        float borderstep = xstep/2;
         int groupNum = 0;
 
         foreach (var group in m_level.groups)
@@ -123,6 +125,13 @@ public class DuckPuzzleManager : MonoBehaviour
 
             float xpos = -xmax + xstep*groupNum;
             float ystep = 2*ymax/(totalDucksInGroup + 1);
+
+            // Gen Group Wall
+            Vector3 linePos = new Vector3(xpos-borderstep, 0, 0);
+            Instantiate(borderLine, linePos, transform.rotation, duckholder);
+            linePos = new Vector3(xpos+borderstep, 0, 0);
+            Instantiate(borderLine, linePos, transform.rotation, duckholder);
+
 
             //Debug.Log("Big: " + group.bigDucks + " Reg: " + group.regularDucks + " Little: " + group.smallDucks);
 
@@ -150,7 +159,7 @@ public class DuckPuzzleManager : MonoBehaviour
                     case 2:
                         if (regSpawned < group.regularDucks)
                         {
-                            // BIG DUCKS
+                            // REG DUCKS
                             levelBread += 3;
 
                             ++regSpawned;
@@ -164,8 +173,8 @@ public class DuckPuzzleManager : MonoBehaviour
                     case 3:
                         if (smallSpawned < group.smallDucks)
                         {
-                            // BIG DUCKS
-                            levelBread += 3;
+                            // SMALL DUCKS
+                            levelBread += 1;
 
                             ++smallSpawned;
                             ++duckSpawnIndex;
