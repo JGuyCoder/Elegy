@@ -1,4 +1,5 @@
 using System;
+using System.Data;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -21,6 +22,8 @@ public class DuckPuzzleManager : MonoBehaviour
     }
     [SerializeField] private TextMeshProUGUI counterText;
     [SerializeField] private TextMeshProUGUI messageText;
+    [SerializeField] private GameObject failureMessage;
+    [SerializeField] private GameObject rulesMessage;
     [SerializeField] private SpriteRenderer results;
     [SerializeField] private Sprite toLittle;
     [SerializeField] private Sprite justRight;
@@ -33,16 +36,44 @@ public class DuckPuzzleManager : MonoBehaviour
     public DuckLevel[] levels;
     private DuckLevel randomLevel;
     public int count;
+    public int failNum;
+    public int marginForFailure = 20;
     public int level;
     public int levelBread;
+    public bool doneWithTutorial;
+    private bool failedTutorial;
+    public bool rulesScreenShowing;
+    public bool failureScreenShowing;
     public int randomLevels = 8;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         level = 0;
+        failNum = 0;
+        doneWithTutorial = false;
+        rulesScreenShowing = false;
+        failureScreenShowing = false;
         placeDucks(levels[0]);
         results.gameObject.SetActive(false);
+    }
+
+    public void ShowRules(UnityEngine.InputSystem.InputAction.CallbackContext context)
+    {
+        if (context.performed) {
+            if (doneWithTutorial && failedTutorial)
+            {
+                if (!rulesScreenShowing)
+                {
+                    rulesScreenShowing = true;
+                    rulesMessage.SetActive(true);
+                    failureMessage.SetActive(false);
+                } else {
+                    rulesScreenShowing = false;
+                    rulesMessage.SetActive(false);
+                }
+            }
+        }
     }
 
     public void IncrementCounter(UnityEngine.InputSystem.InputAction.CallbackContext context)
@@ -52,10 +83,34 @@ public class DuckPuzzleManager : MonoBehaviour
             counterText.text = "Bread: " + count;
         }
     }
+    public void DoubleIncrementCounter(UnityEngine.InputSystem.InputAction.CallbackContext context)
+    {
+        if (context.performed) {
+            count += 2;
+            counterText.text = "Bread: " + count;
+        }
+    }
+    public void TripleIncrementCounter(UnityEngine.InputSystem.InputAction.CallbackContext context)
+    {
+        if (context.performed) {
+            count += 3;
+            counterText.text = "Bread: " + count;
+        }
+    }
 
     public void Enter(UnityEngine.InputSystem.InputAction.CallbackContext context)
     {
         if (context.performed) {
+            if (rulesScreenShowing || failureScreenShowing)
+            {
+                failureMessage.SetActive(false);
+                rulesMessage.SetActive(false);
+
+                rulesScreenShowing = false;
+                return;
+            }
+
+
             if (count == levelBread)
             {
                 // The bread number is correct
@@ -68,6 +123,17 @@ public class DuckPuzzleManager : MonoBehaviour
                 } else
                 {
                     // Given puzzles done
+
+                    if(!doneWithTutorial) {
+                        doneWithTutorial = true;
+
+                        if (failNum <= marginForFailure)
+                            return;
+
+                        failureMessage.SetActive(true);
+                        failedTutorial = true;
+                        failureScreenShowing = true;
+                    }
 
                     if (randomLevels < 1)
                     {
@@ -115,6 +181,7 @@ public class DuckPuzzleManager : MonoBehaviour
                 Debug.Log("You are wasting bread.");
                 results.sprite = toMuch;
                 results.gameObject.SetActive(true);
+                ++failNum;
                 if (level < levels.Length)
                     placeDucks(levels[level]);
                 else 
@@ -125,6 +192,7 @@ public class DuckPuzzleManager : MonoBehaviour
                 Debug.Log("The duck(s) are still hungry.");
                 results.sprite = toLittle;
                 results.gameObject.SetActive(true);
+                ++failNum;
                 if (level < levels.Length)
                     placeDucks(levels[level]);
                 else 
@@ -140,8 +208,12 @@ public class DuckPuzzleManager : MonoBehaviour
     private void placeDucks(DuckLevel m_level)
     {
         // Remove all old ducks before instantiating new ones
-        Transform duckholder = transform.GetChild(0);
-        Destroy(duckholder.gameObject);
+        Transform duckholder;
+        for (int child = 0; child < transform.childCount; child++)
+        {
+            duckholder = transform.GetChild(child);
+            Destroy(duckholder.gameObject);
+        }
 
         duckholder = Instantiate(duckHolderTemplate, transform).transform;
 
@@ -213,10 +285,10 @@ public class DuckPuzzleManager : MonoBehaviour
                 Instantiate(smallDuck, duckPos, transform.rotation, duckholder);
             }
 
-            // If 3+ ducks in group, each duck consumes 1 more bread
+            // If 3+ ducks in group, each duck consumes 1 less bread
             if (totalDucksInGroup > 2)
             {
-                levelBread += totalDucksInGroup;
+                levelBread -= totalDucksInGroup;
             }
 
             // If small duck with another duck, small duck eats 1 more bread (total 2)
@@ -329,10 +401,10 @@ public class DuckPuzzleManager : MonoBehaviour
                 }
             }
 
-            // If 3+ ducks in group, each duck consumes 1 more bread
+            // If 3+ ducks in group, each duck consumes 1 less bread
             if (totalDucksInGroup > 2)
             {
-                levelBread += totalDucksInGroup;
+                levelBread -= totalDucksInGroup;
             }
 
             // If small duck with another duck, small duck eats 1 more bread (total 2)
@@ -347,10 +419,5 @@ public class DuckPuzzleManager : MonoBehaviour
                 levelBread -= group.bigDucks * 2;
             }
         }
-    }
-
-    private int CalculateBreads(int level)
-    {
-        return 0;
     }
 }
