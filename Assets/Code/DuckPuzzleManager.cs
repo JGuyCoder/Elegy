@@ -18,6 +18,7 @@ public class DuckPuzzleManager : MonoBehaviour
     public struct DuckLevel
     {
         public string message;
+        public bool showMessageAfterFail;
         public DuckGroup[] groups;
     }
     [SerializeField] private TextMeshProUGUI counterText;
@@ -182,10 +183,12 @@ public class DuckPuzzleManager : MonoBehaviour
                 results.sprite = toMuch;
                 results.gameObject.SetActive(true);
                 ++failNum;
-                if (level < levels.Length)
+                if (level < levels.Length) {
                     placeDucks(levels[level]);
-                else 
+                    messageText.text = levels[level].message;
+                } else  {
                     placeDucksRandom(randomLevel);
+                }
             } else
             {
                 // The ducks are underfed
@@ -193,10 +196,12 @@ public class DuckPuzzleManager : MonoBehaviour
                 results.sprite = toLittle;
                 results.gameObject.SetActive(true);
                 ++failNum;
-                if (level < levels.Length)
+                if (level < levels.Length) {
                     placeDucks(levels[level]);
-                else 
+                    messageText.text = levels[level].message;
+                } else  {
                     placeDucksRandom(randomLevel);
+                }
             }
 
             count = 0;
@@ -222,8 +227,10 @@ public class DuckPuzzleManager : MonoBehaviour
         // Set up next level (init variables, instantiate ducks)
         count = 0;
         counterText.text = "Bread: " + count;
-        messageText.text = m_level.message;
-        Debug.Log(m_level.message);
+        if (!m_level.showMessageAfterFail)
+            messageText.text = m_level.message;
+        else
+            messageText.text = "";
         levelBread = 0;
 
         float xmax = Camera.main.orthographicSize * Camera.main.aspect; //* 2 * Camera.main.aspect;// aspectRatio;//Display.main.systemWidth;
@@ -317,8 +324,10 @@ public class DuckPuzzleManager : MonoBehaviour
         // Set up next level (init variables, instantiate ducks)
         count = 0;
         counterText.text = "Bread: " + count;
-        messageText.text = m_level.message;
-        Debug.Log(m_level.message);
+        if (!m_level.showMessageAfterFail)
+            messageText.text = m_level.message;
+        else
+            messageText.text = "";
         levelBread = 0;
 
         float xmax = Camera.main.orthographicSize * Camera.main.aspect; //* 2 * Camera.main.aspect;// aspectRatio;//Display.main.systemWidth;

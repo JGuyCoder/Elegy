@@ -1131,7 +1131,7 @@ MonoBehaviour:
 
     5) Small ducks eat 2 chunks of bread when with another duck.
 
-    6) When three or more ducks are in a group, they each eat 1 more bread chunk.
+    6) When three or more ducks are in a group, they each eat 1 less bread chunk.
 
     Close [G] '
   m_isRightToLeft: 0
@@ -2009,11 +2009,13 @@ MonoBehaviour:
   smallDuck: {fileID: 718972118057435700, guid: db7262c248486144483de400440859c7, type: 3}
   levels:
   - message: Figure out how much bread the duck eats.
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 1
       regularDucks: 0
       smallDucks: 0
   - message: Now there are two.
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 1
       regularDucks: 0
@@ -2022,11 +2024,13 @@ MonoBehaviour:
       regularDucks: 0
       smallDucks: 0
   - message: Think about "Bread per duck"
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 2
       regularDucks: 0
       smallDucks: 0
   - message: You should have realized that big ducks only eat 3 bread chunks when with another duck.
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 1
       regularDucks: 0
@@ -2035,11 +2039,13 @@ MonoBehaviour:
       regularDucks: 0
       smallDucks: 0
   - message: 
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 0
       regularDucks: 1
       smallDucks: 0
   - message: Good job figuring out the rules!
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 0
       regularDucks: 2
@@ -2050,17 +2056,20 @@ MonoBehaviour:
     - bigDucks: 1
       regularDucks: 0
       smallDucks: 0
-  - message: This is the rule of three (again, think about bread per duck)
+  - message: This is the rule of three+ (think about bread per duck)
+    showMessageAfterFail: 1
     groups:
     - bigDucks: 0
       regularDucks: 3
       smallDucks: 0
   - message: This rule also applies to other ducks.
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 3
       regularDucks: 0
       smallDucks: 0
   - message: 
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 1
       regularDucks: 0
@@ -2072,11 +2081,13 @@ MonoBehaviour:
       regularDucks: 0
       smallDucks: 0
   - message: Aww...
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 0
       regularDucks: 0
       smallDucks: 1
   - message: 
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 0
       regularDucks: 0
@@ -2085,26 +2096,31 @@ MonoBehaviour:
       regularDucks: 0
       smallDucks: 1
   - message: A small duck is with another duck. How much does he eat now?
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 0
       regularDucks: 1
       smallDucks: 1
   - message: A small duck  is with another small duck who is with the small duck.
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 0
       regularDucks: 0
       smallDucks: 2
   - message: Really think about this one.
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 0
       regularDucks: 0
       smallDucks: 3
   - message: 
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 1
       regularDucks: 1
       smallDucks: 1
-  - message: This is the final challenge before things get hard.
+  - message: Test all of the rules you have learned thus far. This is tough, take your time.
+    showMessageAfterFail: 0
     groups:
     - bigDucks: 1
       regularDucks: 1
