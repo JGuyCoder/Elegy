@@ -34,6 +34,10 @@ public class DuckPuzzleManager : MonoBehaviour
     [SerializeField] private GameObject bigDuck;
     [SerializeField] private GameObject regDuck;
     [SerializeField] private GameObject smallDuck;
+    [SerializeField] private AudioSource audioPlayer;
+    [SerializeField] private AudioClip winSFX;
+    [SerializeField] private AudioClip looseSFX;
+    private Transform duckHolder;
     public DuckLevel[] levels;
     private DuckLevel randomLevel;
     public int count;
@@ -70,7 +74,7 @@ public class DuckPuzzleManager : MonoBehaviour
                     rulesMessage.SetActive(true);
                     failureMessage.SetActive(false);
                 } else {
-                    rulesScreenShowing = false;
+                    rulesScreenShowing = failureScreenShowing = false;
                     rulesMessage.SetActive(false);
                 }
             }
@@ -107,7 +111,7 @@ public class DuckPuzzleManager : MonoBehaviour
                 failureMessage.SetActive(false);
                 rulesMessage.SetActive(false);
 
-                rulesScreenShowing = false;
+                rulesScreenShowing = failureScreenShowing = false;
                 return;
             }
 
@@ -119,13 +123,15 @@ public class DuckPuzzleManager : MonoBehaviour
                 ++level;
                 results.sprite = justRight;
                 if (levels.Length > level) {
+                    // Learning Levels
                     placeDucks(levels[level]);
                     results.gameObject.SetActive(false);
                 } else
                 {
-                    // Given puzzles done
+                    // Random Levels
 
                     if(!doneWithTutorial) {
+                        // First random level
                         doneWithTutorial = true;
 
                         if (failNum <= marginForFailure)
@@ -148,54 +154,28 @@ public class DuckPuzzleManager : MonoBehaviour
                     }
 
                     // Randomize level
-
-                    int numGroups = UnityEngine.Random.Range(1,4);
-                    randomLevel.groups = new DuckGroup[numGroups];
-
-                    for (int i = 0; i < numGroups; i++)
-                    {
-                        int numDucks = UnityEngine.Random.Range(1,5);
-                        for (int i2 = 0; i2 < numDucks; i2++)
-                        {
-                            int duck = UnityEngine.Random.Range(1,4);
-                            switch (duck)
-                            {
-                                case 1:
-                                    randomLevel.groups[i].bigDucks += 1;
-                                    break;
-                                case 2:
-                                    randomLevel.groups[i].regularDucks += 1;
-                                    break;
-                                case 3:
-                                    randomLevel.groups[i].smallDucks += 1;
-                                    break;
-                            }
-                        }
-                    }
-
+                    RandomizeLevel();
                     placeDucksRandom(randomLevel);
                     --randomLevels;
                 }
-            } else if (count > levelBread)
-            {
-                // The ducks are overfed
-                Debug.Log("You are wasting bread.");
-                results.sprite = toMuch;
-                results.gameObject.SetActive(true);
-                ++failNum;
-                if (level < levels.Length) {
-                    placeDucks(levels[level]);
-                    messageText.text = levels[level].message;
-                } else  {
-                    placeDucksRandom(randomLevel);
+            } else {
+                // Incorrect Guess
+
+                if (count > levelBread)
+                {
+                    // The ducks are overfed
+                    Debug.Log("You are wasting bread.");
+                    results.sprite = toMuch;
+                } else
+                {
+                    // The ducks are underfed
+                    Debug.Log("The duck(s) are still hungry.");
+                    results.sprite = toLittle;
                 }
-            } else
-            {
-                // The ducks are underfed
-                Debug.Log("The duck(s) are still hungry.");
-                results.sprite = toLittle;
-                results.gameObject.SetActive(true);
+
+                audioPlayer.PlayOneShot(looseSFX);
                 ++failNum;
+                results.gameObject.SetActive(true);
                 if (level < levels.Length) {
                     placeDucks(levels[level]);
                     messageText.text = levels[level].message;
@@ -203,24 +183,41 @@ public class DuckPuzzleManager : MonoBehaviour
                     placeDucksRandom(randomLevel);
                 }
             }
-
             count = 0;
         }
     }
 
     // HELPER FUNCTIONS
+    private void ApplyPuzzleLogic(int totalDucksInGroup, int numSmall, int numBig)
+    {
+        // If 3+ ducks in group, each duck consumes 1 less bread
+        if (totalDucksInGroup > 2)
+        {
+            levelBread -= totalDucksInGroup;
+        }
 
+        // If small duck with another duck, small duck eats 1 more bread (total 2)
+        if (numSmall > 0 && totalDucksInGroup > 1)
+        {
+            levelBread += numSmall;
+        }
+
+        // If big duck with another duck, big duck eats 2 less bread (total 3)
+        if (numBig > 0 && totalDucksInGroup > 1)
+        {
+            levelBread -= numBig * 2;
+        }
+    }
     private void placeDucks(DuckLevel m_level)
     {
         // Remove all old ducks before instantiating new ones
-        Transform duckholder;
         for (int child = 0; child < transform.childCount; child++)
         {
-            duckholder = transform.GetChild(child);
-            Destroy(duckholder.gameObject);
+            duckHolder = transform.GetChild(child);
+            Destroy(duckHolder.gameObject);
         }
 
-        duckholder = Instantiate(duckHolderTemplate, transform).transform;
+        duckHolder = Instantiate(duckHolderTemplate, transform).transform;
 
 
 
@@ -251,12 +248,9 @@ public class DuckPuzzleManager : MonoBehaviour
 
             // Gen Group Wall
             Vector3 linePos = new Vector3(xpos-borderstep, 0, 0);
-            Instantiate(borderLine, linePos, transform.rotation, duckholder);
+            Instantiate(borderLine, linePos, transform.rotation, duckHolder);
             linePos = new Vector3(xpos+borderstep, 0, 0);
-            Instantiate(borderLine, linePos, transform.rotation, duckholder);
-
-
-            //Debug.Log("Big: " + group.bigDucks + " Reg: " + group.regularDucks + " Little: " + group.smallDucks);
+            Instantiate(borderLine, linePos, transform.rotation, duckHolder);
 
             int duckSpawnIndex = 0;
             for (int i = 0; i < group.bigDucks; i++)
@@ -267,7 +261,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
                 float ypos = -ymax + ystep*duckSpawnIndex;
                 Vector3 duckPos = new Vector3(xpos, ypos, 0);
-                Instantiate(bigDuck, duckPos, transform.rotation, duckholder);
+                Instantiate(bigDuck, duckPos, transform.rotation, duckHolder);
             }
             for (int i = 0; i < group.regularDucks; i++)
             {
@@ -278,7 +272,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
                 float ypos = -ymax + ystep*duckSpawnIndex;
                 Vector3 duckPos = new Vector3(xpos, ypos, 0);
-                Instantiate(regDuck, duckPos, transform.rotation, duckholder);
+                Instantiate(regDuck, duckPos, transform.rotation, duckHolder);
             }
             for (int i = 0; i < group.smallDucks; i++)
             {
@@ -289,37 +283,22 @@ public class DuckPuzzleManager : MonoBehaviour
 
                 float ypos = -ymax + ystep*duckSpawnIndex;
                 Vector3 duckPos = new Vector3(xpos, ypos, 0);
-                Instantiate(smallDuck, duckPos, transform.rotation, duckholder);
+                Instantiate(smallDuck, duckPos, transform.rotation, duckHolder);
             }
 
-            // If 3+ ducks in group, each duck consumes 1 less bread
-            if (totalDucksInGroup > 2)
-            {
-                levelBread -= totalDucksInGroup;
-            }
-
-            // If small duck with another duck, small duck eats 1 more bread (total 2)
-            if (group.smallDucks > 0 && totalDucksInGroup > 1)
-            {
-                levelBread += group.smallDucks;
-            }
-
-            // If big duck with another duck, big duck eats 2 less bread (total 3)
-            if (group.bigDucks > 0 && totalDucksInGroup > 1)
-            {
-                levelBread -= group.bigDucks * 2;
-            }
+            ApplyPuzzleLogic(totalDucksInGroup, group.smallDucks, group.bigDucks);
         }
     }
     private void placeDucksRandom(DuckLevel m_level)
     {
         // Remove all old ducks before instantiating new ones
-        Transform duckholder = transform.GetChild(0);
-        Destroy(duckholder.gameObject);
+        for (int child = 0; child < transform.childCount; child++)
+        {
+            duckHolder = transform.GetChild(child);
+            Destroy(duckHolder.gameObject);
+        }
 
-        duckholder = Instantiate(duckHolderTemplate, transform).transform;
-
-
+        duckHolder = Instantiate(duckHolderTemplate, transform).transform;
 
         // Set up next level (init variables, instantiate ducks)
         count = 0;
@@ -330,7 +309,7 @@ public class DuckPuzzleManager : MonoBehaviour
             messageText.text = "";
         levelBread = 0;
 
-        float xmax = Camera.main.orthographicSize * Camera.main.aspect; //* 2 * Camera.main.aspect;// aspectRatio;//Display.main.systemWidth;
+        float xmax = Camera.main.orthographicSize * Camera.main.aspect;
         float ymax = Camera.main.orthographicSize;
 
         float xstep = 2*xmax/(m_level.groups.Length + 1);
@@ -351,12 +330,9 @@ public class DuckPuzzleManager : MonoBehaviour
 
             // Gen Group Wall
             Vector3 linePos = new Vector3(xpos-borderstep, 0, 0);
-            Instantiate(borderLine, linePos, transform.rotation, duckholder);
+            Instantiate(borderLine, linePos, transform.rotation, duckHolder);
             linePos = new Vector3(xpos+borderstep, 0, 0);
-            Instantiate(borderLine, linePos, transform.rotation, duckholder);
-
-
-            //Debug.Log("Big: " + group.bigDucks + " Reg: " + group.regularDucks + " Little: " + group.smallDucks);
+            Instantiate(borderLine, linePos, transform.rotation, duckHolder);
 
             int duckSpawnIndex = 0;
             while (bigSpawned+regSpawned+smallSpawned != totalDucksInGroup)
@@ -376,7 +352,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
                             float ypos = -ymax + ystep*duckSpawnIndex;
                             Vector3 duckPos = new Vector3(xpos, ypos, 0);
-                            Instantiate(bigDuck, duckPos, transform.rotation, duckholder);
+                            Instantiate(bigDuck, duckPos, transform.rotation, duckHolder);
                         }
                         break;
                     case 2:
@@ -390,7 +366,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
                             float ypos = -ymax + ystep*duckSpawnIndex;
                             Vector3 duckPos = new Vector3(xpos, ypos, 0);
-                            Instantiate(regDuck, duckPos, transform.rotation, duckholder);
+                            Instantiate(regDuck, duckPos, transform.rotation, duckHolder);
                         }
                         break;
                     case 3:
@@ -404,28 +380,39 @@ public class DuckPuzzleManager : MonoBehaviour
 
                             float ypos = -ymax + ystep*duckSpawnIndex;
                             Vector3 duckPos = new Vector3(xpos, ypos, 0);
-                            Instantiate(smallDuck, duckPos, transform.rotation, duckholder);
+                            Instantiate(smallDuck, duckPos, transform.rotation, duckHolder);
                         }
                         break;
                 }
             }
 
-            // If 3+ ducks in group, each duck consumes 1 less bread
-            if (totalDucksInGroup > 2)
-            {
-                levelBread -= totalDucksInGroup;
-            }
+            ApplyPuzzleLogic(totalDucksInGroup, group.smallDucks, group.bigDucks);
+        }
+    }
 
-            // If small duck with another duck, small duck eats 1 more bread (total 2)
-            if (group.smallDucks > 0 && totalDucksInGroup > 1)
-            {
-                levelBread += group.smallDucks;
-            }
+    private void RandomizeLevel()
+    {
+        int numGroups = UnityEngine.Random.Range(1,4);
+        randomLevel.groups = new DuckGroup[numGroups];
 
-            // If big duck with another duck, big duck eats 2 less bread (total 3)
-            if (group.bigDucks > 0 && totalDucksInGroup > 1)
+        for (int i = 0; i < numGroups; i++)
+        {
+            int numDucks = UnityEngine.Random.Range(1,5);
+            for (int i2 = 0; i2 < numDucks; i2++)
             {
-                levelBread -= group.bigDucks * 2;
+                int duck = UnityEngine.Random.Range(1,4);
+                switch (duck)
+                {
+                    case 1:
+                        randomLevel.groups[i].bigDucks += 1;
+                        break;
+                    case 2:
+                        randomLevel.groups[i].regularDucks += 1;
+                        break;
+                    case 3:
+                        randomLevel.groups[i].smallDucks += 1;
+                        break;
+                }
             }
         }
     }
