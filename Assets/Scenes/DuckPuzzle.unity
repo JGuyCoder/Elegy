@@ -136,7 +136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &157574971
 RectTransform:
   m_ObjectHideFlags: 0
@@ -673,7 +673,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: This is a helpful message.
+  m_text: This is a helpful message about things. It is a longer message so I can see how the words wrap.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
@@ -700,8 +700,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 34.1
+  m_fontSizeBase: 34.1
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -713,7 +713,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: -40
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -732,7 +732,7 @@ MonoBehaviour:
   m_isOrthographic: 1
   m_isCullingEnabled: 0
   m_horizontalMapping: 0
-  m_verticalMapping: 0
+  m_verticalMapping: 1
   m_uvLineOffset: 0
   m_geometrySortingOrder: 0
   m_IsTextObjectScaleStatic: 0
@@ -769,8 +769,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -53.9}
-  m_SizeDelta: {x: 770.2, y: 89.1}
+  m_AnchoredPosition: {x: 0, y: -39.5}
+  m_SizeDelta: {x: 787.3, y: 89.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &913287301
 GameObject:
@@ -2007,6 +2007,9 @@ MonoBehaviour:
   bigDuck: {fileID: 2154688965880794568, guid: 4e09394eadd1444489f2c84b6dd7f381, type: 3}
   regDuck: {fileID: 1692780801858643551, guid: d1caef26f01a94f44b7b88c3a1a23708, type: 3}
   smallDuck: {fileID: 718972118057435700, guid: db7262c248486144483de400440859c7, type: 3}
+  audioPlayer: {fileID: 0}
+  winSFX: {fileID: 0}
+  looseSFX: {fileID: 0}
   levels:
   - message: Figure out how much bread the duck eats.
     showMessageAfterFail: 0
@@ -2024,7 +2027,7 @@ MonoBehaviour:
       regularDucks: 0
       smallDucks: 0
   - message: Think about "Bread per duck"
-    showMessageAfterFail: 0
+    showMessageAfterFail: 1
     groups:
     - bigDucks: 2
       regularDucks: 0
