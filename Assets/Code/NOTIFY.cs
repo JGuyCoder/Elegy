@@ -10,7 +10,7 @@ public class NOTIFY : MonoBehaviour
     public Animation animtor;
     void Start()
     {
-        StartCoroutine(doTheThing());
+        
     }
 
     // Update is called once per frame
