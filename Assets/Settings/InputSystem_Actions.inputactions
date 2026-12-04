@@ -107,7 +107,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "A",
+                    "name": "C4",
                     "type": "Button",
                     "id": "97af6d86-3a7b-4138-91df-3f31f5edaa22",
                     "expectedControlType": "",
@@ -117,7 +117,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "B",
+                    "name": "C#",
                     "type": "Button",
                     "id": "c719d471-f419-448b-972f-718288f22df1",
                     "expectedControlType": "",
@@ -127,7 +127,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "C",
+                    "name": "D4",
                     "type": "Button",
                     "id": "ad21b303-ed13-4b2d-beb7-b35a8aed967e",
                     "expectedControlType": "",
@@ -137,7 +137,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "D",
+                    "name": "D#",
                     "type": "Button",
                     "id": "8c620e7f-f170-46b6-8512-5695f795c658",
                     "expectedControlType": "",
@@ -147,7 +147,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "E",
+                    "name": "E4",
                     "type": "Button",
                     "id": "c798c1d9-bc3b-45b5-997e-c98de600fcb6",
                     "expectedControlType": "",
@@ -157,7 +157,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "F",
+                    "name": "F4",
                     "type": "Button",
                     "id": "6d75c037-f528-4fab-ae69-4e1b00d532ba",
                     "expectedControlType": "",
@@ -167,9 +167,109 @@
                     "priority": 0
                 },
                 {
-                    "name": "G",
+                    "name": "F#",
                     "type": "Button",
                     "id": "cc0c987b-ac50-448b-ba91-4416617290a6",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "G4",
+                    "type": "Button",
+                    "id": "8d1ee556-e1ea-4272-a206-1ca365f5a8a2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "G#",
+                    "type": "Button",
+                    "id": "46542405-3a2a-46cf-9633-e7fda0de7991",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "A4",
+                    "type": "Button",
+                    "id": "33f3b30b-3efb-4e9b-b02e-5c07e66f60df",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "A#",
+                    "type": "Button",
+                    "id": "21212824-0728-48cf-942f-770358b48d7e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "B4",
+                    "type": "Button",
+                    "id": "650a62d9-9166-4600-b64a-cde620ecaf77",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "C5",
+                    "type": "Button",
+                    "id": "0afd0991-5e61-41c1-af11-a87a8a72470c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "C#1",
+                    "type": "Button",
+                    "id": "8fe7b54e-9ea0-4f76-8aa7-97df4c38bc12",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "D5",
+                    "type": "Button",
+                    "id": "be7dd034-3450-4e66-a9da-078f25d9b5e1",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "D#1",
+                    "type": "Button",
+                    "id": "26fc4f5e-be4a-4565-b613-3efdd193135c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "E5",
+                    "type": "Button",
+                    "id": "f894d282-e2fa-4607-affc-3af3f38d41a8",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -577,77 +677,187 @@
                 {
                     "name": "",
                     "id": "760a76c6-a49e-4365-9b05-0b5a2209ae0b",
-                    "path": "<Keyboard>/a",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "A",
+                    "action": "C4",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "72cbc2cf-4e51-4387-9a34-4f9bb89ca2e5",
-                    "path": "<Keyboard>/s",
+                    "path": "<Keyboard>/2",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "B",
+                    "action": "C#",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "3f526c78-15ea-4622-89e2-fa989c98c30a",
-                    "path": "<Keyboard>/d",
+                    "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "C",
+                    "action": "D4",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "a8f765da-40bb-4a9d-8ddd-1de5a46b910d",
-                    "path": "<Keyboard>/g",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "E",
+                    "action": "E4",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "9c0372a8-92d7-47db-be05-344c6f864518",
-                    "path": "<Keyboard>/h",
+                    "path": "<Keyboard>/r",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "F",
+                    "action": "F4",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "c81870c2-497e-4c73-824f-9b1d27fdeef6",
-                    "path": "<Keyboard>/f",
+                    "path": "<Keyboard>/3",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "D",
+                    "action": "D#",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "18689407-2359-4562-b39f-e9a2949662bc",
-                    "path": "<Keyboard>/j",
+                    "path": "<Keyboard>/5",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "G",
+                    "action": "F#",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5add19eb-f9f0-4b1f-b5b3-6f09350a4e07",
+                    "path": "<Keyboard>/t",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "G4",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "50ba3911-0260-4ceb-bde9-b46cf40e480b",
+                    "path": "<Keyboard>/6",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "G#",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0a3bc2be-9d01-4c1c-90c4-79199611552e",
+                    "path": "<Keyboard>/y",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "A4",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "06e78920-e5ca-490f-a368-a59362149c06",
+                    "path": "<Keyboard>/7",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "A#",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b7dee88f-0b26-4c81-bd29-883d5fdaa7ad",
+                    "path": "<Keyboard>/u",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "B4",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b2b9e103-d62b-48f6-bd30-54a7315bdc22",
+                    "path": "<Keyboard>/i",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "C5",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9772d024-f9ba-403f-9bc3-a18346101332",
+                    "path": "<Keyboard>/9",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "C#1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5c45e4d3-c2d9-4afd-bd13-0336a33bf92a",
+                    "path": "<Keyboard>/o",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "D5",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8fc452a8-deb8-4981-9617-8f6e91285172",
+                    "path": "<Keyboard>/0",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "D#1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "84f1eddb-cc24-492f-a5c9-aa2a25a654b5",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "E5",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
