@@ -2052,7 +2052,7 @@ MonoBehaviour:
   winSFX: {fileID: 0}
   looseSFX: {fileID: 0}
   levels:
-  - message: 'Figure out how much bread the duck eats.  Enter: [E5]'
+  - message: 'Figure out how much bread the duck eats. [E5]'
     showMessageAfterFail: 0
     groups:
     - bigDucks: 1
