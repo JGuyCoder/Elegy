@@ -237,7 +237,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "C#1",
+                    "name": "C#5",
                     "type": "Button",
                     "id": "8fe7b54e-9ea0-4f76-8aa7-97df4c38bc12",
                     "expectedControlType": "",
@@ -257,7 +257,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "D#1",
+                    "name": "D#5",
                     "type": "Button",
                     "id": "26fc4f5e-be4a-4565-b613-3efdd193135c",
                     "expectedControlType": "",
@@ -824,7 +824,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "C#1",
+                    "action": "C#5",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -846,7 +846,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "D#1",
+                    "action": "D#5",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

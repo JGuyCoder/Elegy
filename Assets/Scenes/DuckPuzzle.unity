@@ -389,7 +389,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: I am dissapointed that you have been guessing your way through life rather than taking the time to learn the rules of this world. However, help comes to those who ask, so I am now providing the rules. You can access them at any time now by pressing [G].
+  m_text: I am dissapointed that you have been guessing your way through life rather than taking the time to learn the rules of this world. However, help comes to those who ask, so I am now providing the rules. You can access them at any time now by pressing [D#5].
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
@@ -1792,7 +1792,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1874120701}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
@@ -2052,7 +2052,7 @@ MonoBehaviour:
   winSFX: {fileID: 0}
   looseSFX: {fileID: 0}
   levels:
-  - message: Figure out how much bread the duck eats.
+  - message: 'Figure out how much bread the duck eats.  Enter: [E5]'
     showMessageAfterFail: 0
     groups:
     - bigDucks: 1
@@ -2193,10 +2193,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b8098ca08fe1854d9d22458916f506f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DuckControls
-  duckPuzzleManager: {fileID: 0}
-  incrementText: {fileID: 0}
+  incrementText: {fileID: 1465216694}
   enterKey: E5
-  showRules: D#1
+  showRules: D#5
   viableIncrementKeys:
   - F4
   - G4
