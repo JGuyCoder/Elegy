@@ -1761,6 +1761,7 @@ GameObject:
   - component: {fileID: 1874120702}
   - component: {fileID: 1874120704}
   - component: {fileID: 1874120703}
+  - component: {fileID: 1874120705}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -1791,13 +1792,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1874120701}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
   m_Actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  m_NotificationBehavior: 2
+  m_NotificationBehavior: 3
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
     m_PersistentCalls:
@@ -1977,9 +1978,49 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: cc0c987b-ac50-448b-ba91-4416617290a6
     m_ActionName: 'Player/G[/Keyboard/j]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 8d1ee556-e1ea-4272-a206-1ca365f5a8a2
+    m_ActionName: 'Player/G4[/Keyboard/t]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 46542405-3a2a-46cf-9633-e7fda0de7991
+    m_ActionName: 'Player/G#[/Keyboard/6]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 33f3b30b-3efb-4e9b-b02e-5c07e66f60df
+    m_ActionName: 'Player/A4[/Keyboard/y]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 21212824-0728-48cf-942f-770358b48d7e
+    m_ActionName: 'Player/A#[/Keyboard/7]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 650a62d9-9166-4600-b64a-cde620ecaf77
+    m_ActionName: 'Player/B4[/Keyboard/u]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 0afd0991-5e61-41c1-af11-a87a8a72470c
+    m_ActionName: 'Player/C5[/Keyboard/i]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 8fe7b54e-9ea0-4f76-8aa7-97df4c38bc12
+    m_ActionName: 'Player/C#1[/Keyboard/9]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: be7dd034-3450-4e66-a9da-078f25d9b5e1
+    m_ActionName: 'Player/D5[/Keyboard/o]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 26fc4f5e-be4a-4565-b613-3efdd193135c
+    m_ActionName: 'Player/D#1[/Keyboard/0]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: f894d282-e2fa-4607-affc-3af3f38d41a8
+    m_ActionName: 'Player/E5[/Keyboard/p]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: Player
+  m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!114 &1874120704
@@ -2140,6 +2181,31 @@ MonoBehaviour:
   rulesScreenShowing: 0
   failureScreenShowing: 0
   randomLevels: 8
+--- !u!114 &1874120705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874120701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b8098ca08fe1854d9d22458916f506f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DuckControls
+  duckPuzzleManager: {fileID: 0}
+  incrementText: {fileID: 0}
+  enterKey: E5
+  showRules: D#1
+  viableIncrementKeys:
+  - F4
+  - G4
+  - A4
+  - D4
+  - B4
+  - C4
+  - E4
+  incrementKey: 
 --- !u!1 &1938064278
 GameObject:
   m_ObjectHideFlags: 0
