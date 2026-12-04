@@ -16,6 +16,8 @@ public class Scroll : MonoBehaviour
     public bool firstTime = true;
     public int currentPostIndex;
     public static bool isWin = true;
+    public AudioSource source;
+    public AudioClip clipD, clipG;
     
     void Start()
     {
@@ -30,8 +32,9 @@ public class Scroll : MonoBehaviour
 
     public void D(InputAction.CallbackContext context)
     {
+        
         if (context.performed)
-        {
+        {source.PlayOneShot(clipD);
             //Sets final like for each post
             if (!firstTime)
             {
@@ -91,7 +94,7 @@ public class Scroll : MonoBehaviour
     public void G(InputAction.CallbackContext context)
     {
         if (context.performed)
-        {
+        {source.PlayOneShot(clipG);
             Debug.Log("Ran");
             currentPost.GetComponent<PostScript>().innerHeart.SetActive(!currentPost.GetComponent<PostScript>().isLiked);
             currentPost.GetComponent<PostScript>().isLiked = !currentPost.GetComponent<PostScript>().isLiked;

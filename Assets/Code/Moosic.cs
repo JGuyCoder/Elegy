@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Moosic : MonoBehaviour
 {
     public AudioClip[] sfx;
+    public AudioSource audioSource;
     void Start()
     {
         
@@ -12,5 +14,13 @@ public class Moosic : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void OnDash(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            audioSource.PlayOneShot(sfx[0]);
+        }
     }
 }

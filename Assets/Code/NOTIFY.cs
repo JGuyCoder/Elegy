@@ -15,6 +15,8 @@ public class NOTIFY : MonoBehaviour
     public Animation animtor;
     public string[] notifs;
     public bool running;
+    public AudioSource source;
+    public AudioClip clipC4;
     void Start()
     {
         
@@ -52,6 +54,7 @@ public class NOTIFY : MonoBehaviour
         {
             if (running)
             {
+                source.PlayOneShot(clipC4);
                 StopAllCoroutines();
                 animtor.Play("SlideUp");
             }
