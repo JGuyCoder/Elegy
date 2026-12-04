@@ -118,10 +118,10 @@ TextureImporter:
       name: BigDuck_0
       rect:
         serializedVersion: 2
-        x: 248
-        y: 731
-        width: 367
-        height: 179
+        x: 1133
+        y: 493
+        width: 389
+        height: 419
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

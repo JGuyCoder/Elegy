@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class DuckControls : MonoBehaviour
 {
     private PlayerInput playerInput;
-    [SerializeField] private DuckPuzzleManager duckPuzzleManager;
+    private DuckPuzzleManager duckPuzzleManager;
     [SerializeField] private TextMeshProUGUI incrementText;
     [SerializeField] private string enterKey;
     [SerializeField] private string showRules;
@@ -15,6 +15,7 @@ public class DuckControls : MonoBehaviour
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
+        duckPuzzleManager = GetComponent<DuckPuzzleManager>();
         RandomizeKey();
     }
 
