@@ -63,30 +63,26 @@ public class DuckPuzzleManager : MonoBehaviour
         results.gameObject.SetActive(false);
     }
 
-    public void ShowRules(UnityEngine.InputSystem.InputAction.CallbackContext context)
+    public void ShowRules()
     {
-        if (context.performed) {
-            if (doneWithTutorial && failedTutorial)
+        if (doneWithTutorial && failedTutorial)
+        {
+            if (!rulesScreenShowing)
             {
-                if (!rulesScreenShowing)
-                {
-                    rulesScreenShowing = true;
-                    rulesMessage.SetActive(true);
-                    failureMessage.SetActive(false);
-                } else {
-                    rulesScreenShowing = failureScreenShowing = false;
-                    rulesMessage.SetActive(false);
-                }
+                rulesScreenShowing = true;
+                rulesMessage.SetActive(true);
+                failureMessage.SetActive(false);
+            } else {
+                rulesScreenShowing = failureScreenShowing = false;
+                rulesMessage.SetActive(false);
             }
         }
     }
 
-    public void IncrementCounter(UnityEngine.InputSystem.InputAction.CallbackContext context)
+    public void IncrementCounter()
     {
-        if (context.performed) {
-            ++count;
-            counterText.text = "Bread: " + count;
-        }
+        ++count;
+        counterText.text = "Bread: " + count;
     }
     public void DoubleIncrementCounter(UnityEngine.InputSystem.InputAction.CallbackContext context)
     {
@@ -103,88 +99,86 @@ public class DuckPuzzleManager : MonoBehaviour
         }
     }
 
-    public void Enter(UnityEngine.InputSystem.InputAction.CallbackContext context)
+    public void Enter()
     {
-        if (context.performed) {
-            if (rulesScreenShowing || failureScreenShowing)
-            {
-                failureMessage.SetActive(false);
-                rulesMessage.SetActive(false);
+        if (rulesScreenShowing || failureScreenShowing)
+        {
+            failureMessage.SetActive(false);
+            rulesMessage.SetActive(false);
 
-                rulesScreenShowing = failureScreenShowing = false;
-                return;
-            }
-
-
-            if (count == levelBread)
-            {
-                // The bread number is correct
-                Debug.Log("The duck(s) are happy!");
-                ++level;
-                results.sprite = justRight;
-                if (levels.Length > level) {
-                    // Learning Levels
-                    placeDucks(levels[level]);
-                    results.gameObject.SetActive(false);
-                } else
-                {
-                    // Random Levels
-
-                    if(!doneWithTutorial) {
-                        // First random level
-                        doneWithTutorial = true;
-
-                        if (failNum <= marginForFailure)
-                            return;
-
-                        failureMessage.SetActive(true);
-                        failedTutorial = true;
-                        failureScreenShowing = true;
-                    }
-
-                    if (randomLevels < 1)
-                    {
-                        // ===============================
-                        // WIN CONDITION -> TODO Endscreen
-                        // ===============================
-                        Debug.Log("YOU BEAT ALL THE LEVELS!");
-                        counterText.text = "YOU BEAT ALL THE LEVELS!";
-                        Destroy(gameObject);
-                        return;
-                    }
-
-                    // Randomize level
-                    RandomizeLevel();
-                    placeDucksRandom(randomLevel);
-                    --randomLevels;
-                }
-            } else {
-                // Incorrect Guess
-
-                if (count > levelBread)
-                {
-                    // The ducks are overfed
-                    Debug.Log("You are wasting bread.");
-                    results.sprite = toMuch;
-                } else
-                {
-                    // The ducks are underfed
-                    Debug.Log("The duck(s) are still hungry.");
-                    results.sprite = toLittle;
-                }
-
-                audioPlayer.PlayOneShot(looseSFX);
-                ++failNum;
-                results.gameObject.SetActive(true);
-                if (level < levels.Length) {
-                    placeDucks(levels[level]);
-                    messageText.text = levels[level].message;
-                } else  {
-                    placeDucksRandom(randomLevel);
-                }
-            }
-            count = 0;
+            rulesScreenShowing = failureScreenShowing = false;
+            return;
         }
+
+
+        if (count == levelBread)
+        {
+            // The bread number is correct
+            Debug.Log("The duck(s) are happy!");
+            ++level;
+            results.sprite = justRight;
+            if (levels.Length > level) {
+                // Learning Levels
+                placeDucks(levels[level]);
+                results.gameObject.SetActive(false);
+            } else
+            {
+                // Random Levels
+
+                if(!doneWithTutorial) {
+                    // First random level
+                    doneWithTutorial = true;
+
+                    if (failNum <= marginForFailure)
+                        return;
+
+                    failureMessage.SetActive(true);
+                    failedTutorial = true;
+                    failureScreenShowing = true;
+                }
+
+                if (randomLevels < 1)
+                {
+                    // ===============================
+                    // WIN CONDITION -> TODO Endscreen
+                    // ===============================
+                    Debug.Log("YOU BEAT ALL THE LEVELS!");
+                    counterText.text = "YOU BEAT ALL THE LEVELS!";
+                    Destroy(gameObject);
+                    return;
+                }
+
+                // Randomize level
+                RandomizeLevel();
+                placeDucksRandom(randomLevel);
+                --randomLevels;
+            }
+        } else {
+            // Incorrect Guess
+
+            if (count > levelBread)
+            {
+                // The ducks are overfed
+                Debug.Log("You are wasting bread.");
+                results.sprite = toMuch;
+            } else
+            {
+                // The ducks are underfed
+                Debug.Log("The duck(s) are still hungry.");
+                results.sprite = toLittle;
+            }
+
+            audioPlayer.PlayOneShot(looseSFX);
+            ++failNum;
+            results.gameObject.SetActive(true);
+            if (level < levels.Length) {
+                placeDucks(levels[level]);
+                messageText.text = levels[level].message;
+            } else  {
+                placeDucksRandom(randomLevel);
+            }
+        }
+        count = 0;
     }
 
     // HELPER FUNCTIONS
