@@ -5,6 +5,30 @@ TextureImporter:
   - first:
       213: 1547804281730946603
     second: Line_0
+  - first:
+      213: -3953923034041246989
+    second: Line_1
+  - first:
+      213: 7125965934803250217
+    second: Line_2
+  - first:
+      213: 28523761897398784
+    second: Line_3
+  - first:
+      213: -8970951058964038786
+    second: Line_4
+  - first:
+      213: -87026920168542980
+    second: Line_5
+  - first:
+      213: -103466819107968340
+    second: Line_6
+  - first:
+      213: -3174340678055282004
+    second: Line_7
+  - first:
+      213: 8602791984444982448
+    second: Line_8
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,13 +70,13 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteBorder: {x: 0, y: 0, z: 0, w: 24}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -118,10 +142,10 @@ TextureImporter:
       name: Line_0
       rect:
         serializedVersion: 2
-        x: 931
-        y: 0
-        width: 82
-        height: 1080
+        x: 20
+        y: 973
+        width: 85
+        height: 83
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -136,12 +160,188 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Line_1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 841
+        width: 50
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa9cb603f7d029c0800000000000000
+      internalID: -3953923034041246989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Line_2
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 879
+        width: 71
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92c6b71434484e260800000000000000
+      internalID: 7125965934803250217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Line_3
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 711
+        width: 101
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0026d87d536556000800000000000000
+      internalID: 28523761897398784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Line_4
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 489
+        width: 50
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7bb801ca87c08380800000000000000
+      internalID: -8970951058964038786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Line_5
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 317
+        width: 93
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc25792a71dacef0800000000000000
+      internalID: -87026920168542980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Line_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 83
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caaa709e979609ef0800000000000000
+      internalID: -103466819107968340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Line_7
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 41
+        width: 8
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa3170c8f972f3d0800000000000000
+      internalID: -3174340678055282004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Line_8
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 14
+        width: 79
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b4cb65fab1436770800000000000000
+      internalID: 8602791984444982448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 07c2981f8670c9646a6428177f75166a
-    internalID: 0
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
     vertices: []
     indices: 
     edges: []
@@ -151,6 +351,14 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Line_0: 1547804281730946603
+      Line_1: -3953923034041246989
+      Line_2: 7125965934803250217
+      Line_3: 28523761897398784
+      Line_4: -8970951058964038786
+      Line_5: -87026920168542980
+      Line_6: -103466819107968340
+      Line_7: -3174340678055282004
+      Line_8: 8602791984444982448
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
