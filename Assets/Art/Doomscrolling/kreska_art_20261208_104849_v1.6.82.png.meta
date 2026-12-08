@@ -1,0 +1,470 @@
+fileFormatVersion: 2
+guid: af2e8806e32378842b68e483f4998498
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 724761678870795341
+    second: kreska_art_20261208_104849_v1.6.82_0
+  - first:
+      213: 8540271445007451954
+    second: kreska_art_20261208_104849_v1.6.82_1
+  - first:
+      213: 2419150645803483301
+    second: kreska_art_20261208_104849_v1.6.82_2
+  - first:
+      213: 2129778761092377825
+    second: kreska_art_20261208_104849_v1.6.82_3
+  - first:
+      213: -1162555987439114221
+    second: kreska_art_20261208_104849_v1.6.82_4
+  - first:
+      213: 1067997785877475892
+    second: kreska_art_20261208_104849_v1.6.82_5
+  - first:
+      213: 3103585748473859109
+    second: kreska_art_20261208_104849_v1.6.82_6
+  - first:
+      213: -3244030728707007534
+    second: kreska_art_20261208_104849_v1.6.82_7
+  - first:
+      213: 4480729032687004311
+    second: kreska_art_20261208_104849_v1.6.82_8
+  - first:
+      213: 2096455188852219534
+    second: kreska_art_20261208_104849_v1.6.82_9
+  - first:
+      213: 3479284928306605979
+    second: kreska_art_20261208_104849_v1.6.82_10
+  - first:
+      213: 8670805251659352006
+    second: kreska_art_20261208_104849_v1.6.82_11
+  - first:
+      213: 5123234404236195035
+    second: kreska_art_20261208_104849_v1.6.82_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 103
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44d8ef28eede0a00800000000000000
+      internalID: 724761678870795341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_1
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 121
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 237c41581a3258670800000000000000
+      internalID: 8540271445007451954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_2
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 109
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a00645f1bc829120800000000000000
+      internalID: 2419150645803483301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_3
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 121
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec2519cf7e7e8d10800000000000000
+      internalID: 2129778761092377825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_4
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 105
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31820392d75cddfe0800000000000000
+      internalID: -1162555987439114221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_5
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 67
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4327128e35a42de00800000000000000
+      internalID: 1067997785877475892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_6
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 67
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ccfb37bc6221b20800000000000000
+      internalID: 3103585748473859109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_7
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 42
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db97f66d33eaf2d0800000000000000
+      internalID: -3244030728707007534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_8
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 43
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79aa618b05fbe2e30800000000000000
+      internalID: 4480729032687004311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_9
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 24
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e9f0303ea181d10800000000000000
+      internalID: 2096455188852219534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_10
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 27
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9fe5105537e84030800000000000000
+      internalID: 3479284928306605979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_11
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 10
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c74fbdbf63e45870800000000000000
+      internalID: 8670805251659352006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kreska_art_20261208_104849_v1.6.82_12
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 10
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd4fe8deb82691740800000000000000
+      internalID: 5123234404236195035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kreska_art_20261208_104849_v1.6.82_0: 724761678870795341
+      kreska_art_20261208_104849_v1.6.82_1: 8540271445007451954
+      kreska_art_20261208_104849_v1.6.82_10: 3479284928306605979
+      kreska_art_20261208_104849_v1.6.82_11: 8670805251659352006
+      kreska_art_20261208_104849_v1.6.82_12: 5123234404236195035
+      kreska_art_20261208_104849_v1.6.82_2: 2419150645803483301
+      kreska_art_20261208_104849_v1.6.82_3: 2129778761092377825
+      kreska_art_20261208_104849_v1.6.82_4: -1162555987439114221
+      kreska_art_20261208_104849_v1.6.82_5: 1067997785877475892
+      kreska_art_20261208_104849_v1.6.82_6: 3103585748473859109
+      kreska_art_20261208_104849_v1.6.82_7: -3244030728707007534
+      kreska_art_20261208_104849_v1.6.82_8: 4480729032687004311
+      kreska_art_20261208_104849_v1.6.82_9: 2096455188852219534
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
