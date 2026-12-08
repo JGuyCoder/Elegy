@@ -8,9 +8,17 @@ public class WU_Manager : MonoBehaviour
     [SerializeField] private Transform gridBounds;
     [SerializeField] private GameObject gridFull;
     [SerializeField] private GameObject gridEmpty;
+    [SerializeField] private Sprite emptySprite;
+    [SerializeField] private Sprite fullSprite;
+    [SerializeField] private Sprite selectedSprite;
     [SerializeField] private float maxGridSize = 13;
     [SerializeField] private float gridBorderThickness = 2;
-    private bool[] toFill;
+    // [Header("Gameplay")]
+    private int size;
+    private int numCells;
+    public int targetedCell;
+    public bool[] cellsToFill;
+    public bool[] filledCells;
     [Header("Transition Objects")]
     [SerializeField] private TextMeshProUGUI[] textToFadeIn;
     [SerializeField] private TextMeshProUGUI timeText;
@@ -27,15 +35,104 @@ public class WU_Manager : MonoBehaviour
         AnimationInDone();
     }
 
-    void AnimationInDone()
+    private void AnimationInDone()
     {
-        ShowPuzzle(4,5);
+        ShowPuzzle(3,1);
+        Invoke("EmptyCells", 0.5f);
+    }
+
+    public void Select()
+    {
+        FillCell(targetedCell);
+        filledCells[targetedCell] = true;
+    }
+
+    public void Enter()
+    {
+        bool correct = true;
+        for (int i = 0; i < cellsToFill.Length; i++)
+        {
+            if (cellsToFill[i] != filledCells[i])
+                correct = false;
+        }
+        if (correct)
+        {
+            // TODO randomize next level
+            Debug.Log("YOU WON THIS LEVEL");
+        } else
+        {
+            // TODO loose screen
+            Debug.Log("you lost this level");
+        }
+    }
+
+    public void up()
+    {
+        if ((targetedCell + 1) % size != 0)
+        {
+            if(!filledCells[targetedCell])
+            {
+                EmptyCell(targetedCell);
+            }
+            targetedCell += 1;
+            if(!filledCells[targetedCell])
+            {
+                SelectCell(targetedCell);
+            }
+        }
+    }
+    public void down()
+    {
+        if (targetedCell % size != 0)
+        {
+            if(!filledCells[targetedCell])
+            {
+                EmptyCell(targetedCell);
+            }
+            targetedCell -= 1;
+            if(!filledCells[targetedCell])
+            {
+                SelectCell(targetedCell);
+            }
+        }
+    }
+    public void left()
+    {
+        if (targetedCell - size >= 0)
+        {
+            if(!filledCells[targetedCell])
+            {
+                EmptyCell(targetedCell);
+            }
+            targetedCell = targetedCell - size;
+            if(!filledCells[targetedCell])
+            {
+                SelectCell(targetedCell);
+            }
+        }
+    }
+    public void right()
+    {
+        if (targetedCell + size < numCells)
+        {
+            if(!filledCells[targetedCell])
+            {
+                EmptyCell(targetedCell);
+            }
+            targetedCell += size;
+            if(!filledCells[targetedCell])
+            {
+                SelectCell(targetedCell);
+            }
+        }
     }
 
     // Uses the gridBounds gameobject for size and position and populates the area 
     // with size x size grid of numFull random gridFull or gridEmpty prefabs
-    void ShowPuzzle(int size, int numFull)
+    private void ShowPuzzle(int m_size, int numFull)
     {
+        size = m_size;
+        numCells = size*size;
         Debug.Log(gridBounds.position);
         Debug.Log(gridBounds.GetComponent<SpriteRenderer>().bounds);
         Debug.Log(gridBounds.position - gridBounds.lossyScale/2);
@@ -45,17 +142,18 @@ public class WU_Manager : MonoBehaviour
         float step = (bounds.extents.x-borderOffset.x)*2 / size;
         bottomLeft.x += step/2;
         bottomLeft.y += step/2;
-        toFill = new bool[size * size];
+        cellsToFill = new bool[numCells];
+        filledCells = new bool[numCells];
 
         // Randomize the slots in full
-        int slotsToFill = numFull;
+        int slotscellsToFill = numFull;
         int filled = 0;
-        while (filled < slotsToFill)
+        while (filled < slotscellsToFill)
         {
-            int index = Random.Range(0, toFill.Length);
-            if (!toFill[index])
+            int index = Random.Range(0, cellsToFill.Length);
+            if (!cellsToFill[index])
             {
-                toFill[index] = true;
+                cellsToFill[index] = true;
                 ++filled;
             }
         }
@@ -66,7 +164,7 @@ public class WU_Manager : MonoBehaviour
             for (int y = 0; y < size; y++)
             {
                 Vector3 deltaPos = new Vector3(x*step, y*step, 0);
-                if (toFill[i])
+                if (cellsToFill[i])
                     grid = Instantiate(gridFull, bottomLeft + deltaPos, transform.rotation, transform).transform;
                 else
                     grid = Instantiate(gridEmpty, bottomLeft + deltaPos, transform.rotation, transform).transform;
@@ -74,10 +172,41 @@ public class WU_Manager : MonoBehaviour
                 ++i;
             }
         }
-
     }
 
-    IEnumerator unfadeStuff()
+    // Gives all cells the empty sprite
+    private void EmptyCells()
+    {
+        SelectCell(0);
+        targetedCell = 0;
+        for (int child = 1; child < transform.childCount; child++)
+        {
+            EmptyCell(child);
+        }
+    }
+
+    private void EmptyCell(int cell)
+    {
+        transform.GetChild(cell).GetComponent<SpriteRenderer>().sprite = emptySprite;
+    }
+    private void SelectCell(int cell)
+    {
+        transform.GetChild(cell).GetComponent<SpriteRenderer>().sprite = selectedSprite;
+    }
+    private void FillCell(int cell)
+    {
+        transform.GetChild(cell).GetComponent<SpriteRenderer>().sprite = fullSprite;
+    }
+
+    private void DestroyCells()
+    {
+        for (int child = 0; child < transform.childCount; child++)
+        {
+            Destroy(transform.GetChild(child));
+        }
+    }
+
+    private IEnumerator unfadeStuff()
     {
 
         float alpha = 0;

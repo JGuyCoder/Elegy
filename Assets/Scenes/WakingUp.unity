@@ -513,6 +513,8 @@ GameObject:
   m_Component:
   - component: {fileID: 744287087}
   - component: {fileID: 744287086}
+  - component: {fileID: 744287088}
+  - component: {fileID: 744287089}
   m_Layer: 0
   m_Name: WU_Manager
   m_TagString: Untagged
@@ -535,8 +537,14 @@ MonoBehaviour:
   gridBounds: {fileID: 1901061304}
   gridFull: {fileID: 5858816510075605011, guid: 5b581010b619b35438ddeda23cf5897c, type: 3}
   gridEmpty: {fileID: 816739512831737810, guid: a63e6024fa600324d9bcd43119570b22, type: 3}
+  emptySprite: {fileID: -219959377048985299, guid: 5cd359e87d98afa4981db05e1403b1d8, type: 3}
+  fullSprite: {fileID: -2551177697249841168, guid: bfcd425a6c05bae45ae36220b1d4bcd7, type: 3}
+  selectedSprite: {fileID: 8418917692020046173, guid: 67062fe2fd59d534db4c82c0ada50339, type: 3}
   maxGridSize: 13
   gridBorderThickness: 0.35
+  targetedCell: 0
+  cellsToFill: 
+  filledCells: 
   textToFadeIn:
   - {fileID: 1615773104}
   - {fileID: 1752972205}
@@ -563,6 +571,62 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &744287088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 744287085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3267991970e2745995971c8ec69d7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WU_Controlls
+  selectText: {fileID: 1241094618}
+  enterText: {fileID: 713752651}
+  up: C#
+  down: D4
+  left: C4
+  right: E4
+  selectKey: 
+  enterKey: 
+  viableKeys:
+  - F4
+  - G4
+  - A4
+  - B4
+  - C4
+--- !u!114 &744287089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 744287085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_NotificationBehavior: 3
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: 
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &1112535168
 GameObject:
   m_ObjectHideFlags: 0
@@ -1065,7 +1129,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: E4
+  m_text: C4
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
@@ -1202,7 +1266,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: C4
+  m_text: C#
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
@@ -1926,7 +1990,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: C#
+  m_text: E4
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
