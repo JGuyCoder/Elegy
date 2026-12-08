@@ -389,7 +389,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: I am dissapointed that you have been guessing your way through life rather than taking the time to learn the rules of this world. However, help comes to those who ask, so I am now providing the rules. You can access them at any time now by pressing [G].
+  m_text: I am dissapointed that you have been guessing your way through life rather than taking the time to learn the rules of this world. However, help comes to those who ask, so I am now providing the rules. You can access them at any time now by pressing [D#5].
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
@@ -673,7 +673,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: This is a helpful message.
+  m_text: This is a helpful message about things. It is a longer message so I can see how the words wrap.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
@@ -700,8 +700,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 34.1
+  m_fontSizeBase: 34.1
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -713,7 +713,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: -40
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -732,7 +732,7 @@ MonoBehaviour:
   m_isOrthographic: 1
   m_isCullingEnabled: 0
   m_horizontalMapping: 0
-  m_verticalMapping: 0
+  m_verticalMapping: 1
   m_uvLineOffset: 0
   m_geometrySortingOrder: 0
   m_IsTextObjectScaleStatic: 0
@@ -769,8 +769,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -53.9}
-  m_SizeDelta: {x: 770.2, y: 89.1}
+  m_AnchoredPosition: {x: 0, y: -39.5}
+  m_SizeDelta: {x: 787.3, y: 89.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &913287301
 GameObject:
@@ -1761,6 +1761,7 @@ GameObject:
   - component: {fileID: 1874120702}
   - component: {fileID: 1874120704}
   - component: {fileID: 1874120703}
+  - component: {fileID: 1874120705}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -1797,7 +1798,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
   m_Actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  m_NotificationBehavior: 2
+  m_NotificationBehavior: 3
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
     m_PersistentCalls:
@@ -1977,9 +1978,49 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: cc0c987b-ac50-448b-ba91-4416617290a6
     m_ActionName: 'Player/G[/Keyboard/j]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 8d1ee556-e1ea-4272-a206-1ca365f5a8a2
+    m_ActionName: 'Player/G4[/Keyboard/t]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 46542405-3a2a-46cf-9633-e7fda0de7991
+    m_ActionName: 'Player/G#[/Keyboard/6]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 33f3b30b-3efb-4e9b-b02e-5c07e66f60df
+    m_ActionName: 'Player/A4[/Keyboard/y]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 21212824-0728-48cf-942f-770358b48d7e
+    m_ActionName: 'Player/A#[/Keyboard/7]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 650a62d9-9166-4600-b64a-cde620ecaf77
+    m_ActionName: 'Player/B4[/Keyboard/u]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 0afd0991-5e61-41c1-af11-a87a8a72470c
+    m_ActionName: 'Player/C5[/Keyboard/i]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 8fe7b54e-9ea0-4f76-8aa7-97df4c38bc12
+    m_ActionName: 'Player/C#1[/Keyboard/9]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: be7dd034-3450-4e66-a9da-078f25d9b5e1
+    m_ActionName: 'Player/D5[/Keyboard/o]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 26fc4f5e-be4a-4565-b613-3efdd193135c
+    m_ActionName: 'Player/D#1[/Keyboard/0]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: f894d282-e2fa-4607-affc-3af3f38d41a8
+    m_ActionName: 'Player/E5[/Keyboard/p]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: Player
+  m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!114 &1874120704
@@ -2007,8 +2048,11 @@ MonoBehaviour:
   bigDuck: {fileID: 2154688965880794568, guid: 4e09394eadd1444489f2c84b6dd7f381, type: 3}
   regDuck: {fileID: 1692780801858643551, guid: d1caef26f01a94f44b7b88c3a1a23708, type: 3}
   smallDuck: {fileID: 718972118057435700, guid: db7262c248486144483de400440859c7, type: 3}
+  audioPlayer: {fileID: 0}
+  winSFX: {fileID: 0}
+  looseSFX: {fileID: 0}
   levels:
-  - message: Figure out how much bread the duck eats.
+  - message: 'Figure out how much bread the duck eats. [E5]'
     showMessageAfterFail: 0
     groups:
     - bigDucks: 1
@@ -2024,7 +2068,7 @@ MonoBehaviour:
       regularDucks: 0
       smallDucks: 0
   - message: Think about "Bread per duck"
-    showMessageAfterFail: 0
+    showMessageAfterFail: 1
     groups:
     - bigDucks: 2
       regularDucks: 0
@@ -2137,6 +2181,30 @@ MonoBehaviour:
   rulesScreenShowing: 0
   failureScreenShowing: 0
   randomLevels: 8
+--- !u!114 &1874120705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874120701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b8098ca08fe1854d9d22458916f506f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DuckControls
+  incrementText: {fileID: 1465216694}
+  enterKey: E5
+  showRules: D#5
+  viableIncrementKeys:
+  - F4
+  - G4
+  - A4
+  - D4
+  - B4
+  - C4
+  - E4
+  incrementKey: 
 --- !u!1 &1938064278
 GameObject:
   m_ObjectHideFlags: 0
