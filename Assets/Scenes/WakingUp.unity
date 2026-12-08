@@ -535,6 +535,8 @@ MonoBehaviour:
   gridBounds: {fileID: 1901061304}
   gridFull: {fileID: 5858816510075605011, guid: 5b581010b619b35438ddeda23cf5897c, type: 3}
   gridEmpty: {fileID: 816739512831737810, guid: a63e6024fa600324d9bcd43119570b22, type: 3}
+  maxGridSize: 13
+  gridBorderThickness: 0.35
   textToFadeIn:
   - {fileID: 1615773104}
   - {fileID: 1752972205}
@@ -2018,11 +2020,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5858816510075605011, guid: 5b581010b619b35438ddeda23cf5897c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8071327558191402215, guid: 5b581010b619b35438ddeda23cf5897c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 8071327558191402215, guid: 5b581010b619b35438ddeda23cf5897c, type: 3}
       propertyPath: m_LocalPosition.y
