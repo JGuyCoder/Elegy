@@ -13,7 +13,16 @@ public class WU_Manager : MonoBehaviour
     [SerializeField] private Sprite selectedSprite;
     [SerializeField] private float maxGridSize = 13;
     [SerializeField] private float gridBorderThickness = 2;
-    // [Header("Gameplay")]
+    [Header("Effects")]
+    [SerializeField] private Animation correctAnim;
+    [SerializeField] private Animation incorrectAnim;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip alarm;
+    [SerializeField] private AudioClip alarmBlast;
+    [SerializeField] private AudioClip mechanicalClunk;
+    [Header("Gameplay")]
+    [SerializeField] private int[] levels;
+    public int levelsCompleted;
     private int size;
     private int numCells;
     public int targetedCell;
@@ -31,13 +40,15 @@ public class WU_Manager : MonoBehaviour
     {
         bounds = gridBounds.GetComponent<SpriteRenderer>().bounds;
 
-        //StartCoroutine(unfadeStuff());
-        AnimationInDone();
+        audioSource.PlayOneShot(alarm);
+        StartCoroutine(unfadeStuff());
+        //AnimationInDone();
     }
 
     private void AnimationInDone()
     {
-        ShowPuzzle(3,1);
+        audioSource.Play();
+        ShowPuzzle(1,1);
         Invoke("EmptyCells", 0.5f);
     }
 
@@ -57,12 +68,23 @@ public class WU_Manager : MonoBehaviour
         }
         if (correct)
         {
-            // TODO randomize next level
+            // TODO win animation
             Debug.Log("YOU WON THIS LEVEL");
+            levelsCompleted += 1;
+            DestroyCells();
+            correctAnim.Play();
+            audioSource.PlayOneShot(mechanicalClunk);
+            Invoke("GenerateNewLevel", 0.5f);
+            Invoke("EmptyCells", 1.5f);
         } else
         {
-            // TODO loose screen
+            // TODO loose animation
             Debug.Log("you lost this level");
+            DestroyCells();
+            incorrectAnim.Play();
+            audioSource.PlayOneShot(alarmBlast);
+            Invoke("GenerateNewLevel", 0.5f);
+            Invoke("EmptyCells", 1.5f);
         }
     }
 
@@ -127,15 +149,41 @@ public class WU_Manager : MonoBehaviour
         }
     }
 
+    private void GenerateNewLevel()
+    {
+        if (levelsCompleted < levels[0])
+        {
+            ShowPuzzle(1, 1);
+        } else if (levelsCompleted < levels[1])
+        {
+            ShowPuzzle(2, 1);
+        } else if (levelsCompleted < levels[2])
+        {
+            ShowPuzzle(2,2);
+        } else if (levelsCompleted < levels[3])
+        {
+            ShowPuzzle(3,2);
+        } else if (levelsCompleted < levels[4])
+        {
+            ShowPuzzle(3,4);
+        } else if (levelsCompleted < levels[5])
+        {
+            ShowPuzzle(3,5);
+        } else if (levelsCompleted < levels[6])
+        {
+            ShowPuzzle(4,7);
+        } else
+        {
+            Debug.Log("YOU WON THE ENTIRE PUZZLE");
+        }
+    }
+
     // Uses the gridBounds gameobject for size and position and populates the area 
     // with size x size grid of numFull random gridFull or gridEmpty prefabs
     private void ShowPuzzle(int m_size, int numFull)
     {
         size = m_size;
         numCells = size*size;
-        Debug.Log(gridBounds.position);
-        Debug.Log(gridBounds.GetComponent<SpriteRenderer>().bounds);
-        Debug.Log(gridBounds.position - gridBounds.lossyScale/2);
         Transform grid;
         Vector3 borderOffset = new Vector3(gridBorderThickness, gridBorderThickness, 0);
         Vector3 bottomLeft = bounds.center - bounds.extents + borderOffset;
@@ -184,6 +232,15 @@ public class WU_Manager : MonoBehaviour
             EmptyCell(child);
         }
     }
+    private void BlinkCells()
+    {
+        SelectCell(0);
+        targetedCell = 0;
+        for (int child = 1; child < transform.childCount; child++)
+        {
+            EmptyCell(child);
+        }
+    }
 
     private void EmptyCell(int cell)
     {
@@ -202,7 +259,7 @@ public class WU_Manager : MonoBehaviour
     {
         for (int child = 0; child < transform.childCount; child++)
         {
-            Destroy(transform.GetChild(child));
+            Destroy(transform.GetChild(child).gameObject);
         }
     }
 
