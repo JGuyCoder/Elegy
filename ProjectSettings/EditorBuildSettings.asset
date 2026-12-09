@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Doomscrollo.unity
     guid: 4e03273a9f9a93f429b2c100dd4bac75
   - enabled: 1
-    path: Assets/Scenes/Title.unity
+    path: Assets/Scenes/Endlegy.unity
     guid: 6ee8229504f68274793a7479b96ac538
   - enabled: 1
     path: Assets/Scenes/WakingUp.unity
