@@ -10,6 +10,7 @@ public class DuckControls : MonoBehaviour
     [SerializeField] private string enterKey;
     [SerializeField] private string showRules;
     [SerializeField] private string[] viableIncrementKeys;
+    [SerializeField] private string[] keyboardMapping;
     [SerializeField] private string incrementKey;
 
     private void Awake()
@@ -57,7 +58,8 @@ public class DuckControls : MonoBehaviour
     // Randomize increment key from viable keys
     private void RandomizeKey()
     {
-        incrementKey = viableIncrementKeys[Random.Range(0,viableIncrementKeys.Length - 1)];
-        incrementText.text = incrementKey;
+        int keyInt = Random.Range(0,viableIncrementKeys.Length-2);
+        incrementKey = viableIncrementKeys[keyInt];
+        incrementText.text = "[" + keyboardMapping[keyInt] + "]";
     }
 }
