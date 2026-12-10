@@ -3,10 +3,11 @@ using UnityEngine.SceneManagement;
 
 public class Title : MonoBehaviour
 {
-    public float flowSpeed, otherFlowSpeed, bottomFlowSpeed;
+    public float flowSpeed, otherFlowSpeed, bottomFlowSpeed, rotateSpeed;
     private Vector2 offset, otherOffset, bottomOffset;
     public Material material, otherMaterial, bottomMaterial;
     [SerializeField] private Animation fader;
+    public GameObject hourHand, minuteHand, clock;
 
     void Update()
     {
@@ -18,6 +19,9 @@ public class Title : MonoBehaviour
 
         bottomOffset.x -= bottomFlowSpeed * Time.deltaTime;
         bottomMaterial.mainTextureOffset = bottomOffset;
+        minuteHand.transform.RotateAround(clock.transform.position, Vector3.forward, rotateSpeed * Time.deltaTime);
+        hourHand.transform.RotateAround(clock.transform.position, Vector3.forward, rotateSpeed/12 * Time.deltaTime);
+
 
     }
     public void StartGame()
