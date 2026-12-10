@@ -6,15 +6,9 @@ public class Title : MonoBehaviour
     public float flowSpeed, otherFlowSpeed, bottomFlowSpeed, rotateSpeed;
     private Vector2 offset, otherOffset, bottomOffset;
     public Material material, otherMaterial, bottomMaterial;
+    [SerializeField] private Animation fader;
     public GameObject hourHand, minuteHand, clock;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     void Update()
     {
         offset.x -= flowSpeed * Time.deltaTime;
@@ -30,8 +24,13 @@ public class Title : MonoBehaviour
 
 
     }
+    public void StartGame()
+    {
+        fader.Play();
+        Invoke("goToFirstPuzzle", 3);
+    }
 
-    public void goToFirstPuzzle(){
-        SceneManager.LoadScene("WakingUp");
+    private void goToFirstPuzzle(){
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex+1);
     }
 }
