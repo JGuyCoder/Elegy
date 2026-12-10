@@ -423,7 +423,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: B4
+  m_text: '[U]'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
@@ -1136,7 +1136,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: G4
+  m_text: '[T]'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
@@ -1599,7 +1599,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: E4
+  m_text: '[E]'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
