@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class WU_Manager : MonoBehaviour
 {
@@ -16,6 +17,7 @@ public class WU_Manager : MonoBehaviour
     [Header("Effects")]
     [SerializeField] private Animation correctAnim;
     [SerializeField] private Animation incorrectAnim;
+    [SerializeField] private Animation cutscene;
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip alarm;
     [SerializeField] private AudioClip alarmBlast;
@@ -268,6 +270,7 @@ public class WU_Manager : MonoBehaviour
 
     private IEnumerator EndCycle()
     {
+        cutscene.Play();
         audioSource.loop = false;
         while (audioSource.isPlaying) {
             yield return new WaitForEndOfFrame();
@@ -277,8 +280,7 @@ public class WU_Manager : MonoBehaviour
         while (audioSource.isPlaying) {
             yield return new WaitForEndOfFrame();
         }
-        // TODO FADE TO CUTSCENE
-        Debug.Log("FADE");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
     private IEnumerator BlinkCells()
     {
