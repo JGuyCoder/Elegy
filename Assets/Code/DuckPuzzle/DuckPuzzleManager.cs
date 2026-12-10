@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DuckPuzzleManager : MonoBehaviour
 {
@@ -35,6 +36,9 @@ public class DuckPuzzleManager : MonoBehaviour
     [SerializeField] private AudioSource audioPlayer;
     [SerializeField] private AudioClip winSFX;
     [SerializeField] private AudioClip looseSFX;
+    [SerializeField] private Animation cutscene;
+    [SerializeField] private Color green;
+    [SerializeField] private Color red;
     private Transform duckHolder;
     public DuckLevel[] levels;
     private DuckLevel randomLevel;
@@ -47,6 +51,7 @@ public class DuckPuzzleManager : MonoBehaviour
     private bool failedTutorial;
     public bool rulesScreenShowing;
     public bool failureScreenShowing;
+    private bool gameDone;
     public int randomLevels = 8;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -57,12 +62,19 @@ public class DuckPuzzleManager : MonoBehaviour
         doneWithTutorial = false;
         rulesScreenShowing = false;
         failureScreenShowing = false;
+        gameDone = false;
         placeDucks(levels[0]);
         results.gameObject.SetActive(false);
     }
 
+    private void EndPuzzle()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex+1);
+    }
+
     public void ShowRules()
     {
+        if (gameDone) return;
         if (doneWithTutorial && failedTutorial)
         {
             if (!rulesScreenShowing)
@@ -79,11 +91,13 @@ public class DuckPuzzleManager : MonoBehaviour
 
     public void IncrementCounter()
     {
+        if (gameDone) return;
         ++count;
         counterText.text = "Bread: " + count;
     }
     public void DoubleIncrementCounter(UnityEngine.InputSystem.InputAction.CallbackContext context)
     {
+        if (gameDone) return;
         if (context.performed) {
             count += 2;
             counterText.text = "Bread: " + count;
@@ -91,6 +105,7 @@ public class DuckPuzzleManager : MonoBehaviour
     }
     public void TripleIncrementCounter(UnityEngine.InputSystem.InputAction.CallbackContext context)
     {
+        if (gameDone) return;
         if (context.performed) {
             count += 3;
             counterText.text = "Bread: " + count;
@@ -99,6 +114,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
     public void Enter()
     {
+        if (gameDone) return;
         if (rulesScreenShowing || failureScreenShowing)
         {
             failureMessage.SetActive(false);
@@ -115,6 +131,7 @@ public class DuckPuzzleManager : MonoBehaviour
             Debug.Log("The duck(s) are happy!");
             ++level;
             results.sprite = justRight;
+            results.color = green;
             if (levels.Length > level) {
                 // Learning Levels
                 placeDucks(levels[level]);
@@ -127,12 +144,12 @@ public class DuckPuzzleManager : MonoBehaviour
                     // First random level
                     doneWithTutorial = true;
 
-                    if (failNum <= marginForFailure)
-                        return;
-
-                    failureMessage.SetActive(true);
-                    failedTutorial = true;
-                    failureScreenShowing = true;
+                    if (failNum >= marginForFailure)
+                    {
+                        failureMessage.SetActive(true);
+                        failedTutorial = true;
+                        failureScreenShowing = true;
+                    }
                 }
 
                 if (randomLevels < 1)
@@ -140,9 +157,9 @@ public class DuckPuzzleManager : MonoBehaviour
                     // ===============================
                     // WIN CONDITION -> TODO Endscreen
                     // ===============================
-                    Debug.Log("YOU BEAT ALL THE LEVELS!");
-                    counterText.text = "YOU BEAT ALL THE LEVELS!";
-                    Destroy(gameObject);
+                    gameDone = true;
+                    cutscene.Play();
+                    Invoke("EndPuzzle", 6);
                     return;
                 }
 
@@ -153,7 +170,7 @@ public class DuckPuzzleManager : MonoBehaviour
             }
         } else {
             // Incorrect Guess
-
+            results.color = red;
             if (count > levelBread)
             {
                 // The ducks are overfed
@@ -324,10 +341,8 @@ public class DuckPuzzleManager : MonoBehaviour
             float ystep = 2*ymax/(totalDucksInGroup + 1);
 
             // Gen Group Wall
-            if (numGroups > 1) {
-                Vector3 linePos = new Vector3(xpos-borderstep, 0, 0);
-                Instantiate(borderLine, linePos, transform.rotation, duckHolder);
-                linePos = new Vector3(xpos+borderstep, 0, 0);
+            if (numGroups > 1 && groupNum < numGroups) {
+                Vector3 linePos = new Vector3(xpos+borderstep, 0, 0);
                 Instantiate(borderLine, linePos, transform.rotation, duckHolder);
             }
 
