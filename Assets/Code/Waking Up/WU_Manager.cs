@@ -23,6 +23,10 @@ public class WU_Manager : MonoBehaviour
     [SerializeField] private AudioClip alarmBlast;
     [SerializeField] private AudioClip mechanicalClunk;
     [SerializeField] private AudioClip endClip;
+    [Header("Notes")]
+    [SerializeField] private AudioClip incrementSFX;
+    [SerializeField] private AudioClip selectSFX;
+    [SerializeField] private AudioClip enterSFX;
     [Header("Gameplay")]
     [SerializeField] private int[] levels;
     public int levelsCompleted;
@@ -58,6 +62,7 @@ public class WU_Manager : MonoBehaviour
     public void Select()
     {
         if (levelTransition) return;
+        audioSource.PlayOneShot(selectSFX, 1);
         FillCell(targetedCell);
         filledCells[targetedCell] = true;
     }
@@ -65,6 +70,7 @@ public class WU_Manager : MonoBehaviour
     public void Enter()
     {
         if (levelTransition) return;
+        audioSource.PlayOneShot(enterSFX, 1);
         bool correct = true;
         for (int i = 0; i < cellsToFill.Length; i++)
         {
@@ -94,6 +100,7 @@ public class WU_Manager : MonoBehaviour
     public void increment()
     {
         if (levelTransition) return;
+        audioSource.PlayOneShot(incrementSFX, 1);
         if (targetedCell < numCells-1)
         {
             if(!filledCells[targetedCell])
