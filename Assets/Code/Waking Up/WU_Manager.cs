@@ -20,6 +20,7 @@ public class WU_Manager : MonoBehaviour
     [SerializeField] private AudioClip alarm;
     [SerializeField] private AudioClip alarmBlast;
     [SerializeField] private AudioClip mechanicalClunk;
+    [SerializeField] private AudioClip endClip;
     [Header("Gameplay")]
     [SerializeField] private int[] levels;
     public int levelsCompleted;
@@ -28,6 +29,7 @@ public class WU_Manager : MonoBehaviour
     public int targetedCell;
     public bool[] cellsToFill;
     public bool[] filledCells;
+    private bool levelTransition = true;
     [Header("Transition Objects")]
     [SerializeField] private TextMeshProUGUI[] textToFadeIn;
     [SerializeField] private TextMeshProUGUI timeText;
@@ -40,7 +42,7 @@ public class WU_Manager : MonoBehaviour
     {
         bounds = gridBounds.GetComponent<SpriteRenderer>().bounds;
 
-        audioSource.PlayOneShot(alarm);
+        audioSource.PlayOneShot(alarm, 0.1f);
         StartCoroutine(unfadeStuff());
         //AnimationInDone();
     }
@@ -49,17 +51,18 @@ public class WU_Manager : MonoBehaviour
     {
         audioSource.Play();
         ShowPuzzle(1,1);
-        Invoke("EmptyCells", 0.5f);
     }
 
     public void Select()
     {
+        if (levelTransition) return;
         FillCell(targetedCell);
         filledCells[targetedCell] = true;
     }
 
     public void Enter()
     {
+        if (levelTransition) return;
         bool correct = true;
         for (int i = 0; i < cellsToFill.Length; i++)
         {
@@ -73,24 +76,23 @@ public class WU_Manager : MonoBehaviour
             levelsCompleted += 1;
             DestroyCells();
             correctAnim.Play();
-            audioSource.PlayOneShot(mechanicalClunk);
+            audioSource.PlayOneShot(mechanicalClunk, 0.1f);
             Invoke("GenerateNewLevel", 0.5f);
-            Invoke("EmptyCells", 1.5f);
         } else
         {
             // TODO loose animation
             Debug.Log("you lost this level");
             DestroyCells();
             incorrectAnim.Play();
-            audioSource.PlayOneShot(alarmBlast);
+            audioSource.PlayOneShot(alarmBlast, 0.1f);
             Invoke("GenerateNewLevel", 0.5f);
-            Invoke("EmptyCells", 1.5f);
         }
     }
 
-    public void up()
+    public void increment()
     {
-        if ((targetedCell + 1) % size != 0)
+        if (levelTransition) return;
+        if (targetedCell < numCells-1)
         {
             if(!filledCells[targetedCell])
             {
@@ -101,47 +103,13 @@ public class WU_Manager : MonoBehaviour
             {
                 SelectCell(targetedCell);
             }
-        }
-    }
-    public void down()
-    {
-        if (targetedCell % size != 0)
+        } else
         {
             if(!filledCells[targetedCell])
             {
                 EmptyCell(targetedCell);
             }
-            targetedCell -= 1;
-            if(!filledCells[targetedCell])
-            {
-                SelectCell(targetedCell);
-            }
-        }
-    }
-    public void left()
-    {
-        if (targetedCell - size >= 0)
-        {
-            if(!filledCells[targetedCell])
-            {
-                EmptyCell(targetedCell);
-            }
-            targetedCell = targetedCell - size;
-            if(!filledCells[targetedCell])
-            {
-                SelectCell(targetedCell);
-            }
-        }
-    }
-    public void right()
-    {
-        if (targetedCell + size < numCells)
-        {
-            if(!filledCells[targetedCell])
-            {
-                EmptyCell(targetedCell);
-            }
-            targetedCell += size;
+            targetedCell = 0;
             if(!filledCells[targetedCell])
             {
                 SelectCell(targetedCell);
@@ -149,8 +117,70 @@ public class WU_Manager : MonoBehaviour
         }
     }
 
+    // public void up()
+    // {
+    //     if ((targetedCell + 1) % size != 0)
+    //     {
+    //         if(!filledCells[targetedCell])
+    //         {
+    //             EmptyCell(targetedCell);
+    //         }
+    //         targetedCell += 1;
+    //         if(!filledCells[targetedCell])
+    //         {
+    //             SelectCell(targetedCell);
+    //         }
+    //     }
+    // }
+    // public void down()
+    // {
+    //     if (targetedCell % size != 0)
+    //     {
+    //         if(!filledCells[targetedCell])
+    //         {
+    //             EmptyCell(targetedCell);
+    //         }
+    //         targetedCell -= 1;
+    //         if(!filledCells[targetedCell])
+    //         {
+    //             SelectCell(targetedCell);
+    //         }
+    //     }
+    // }
+    // public void left()
+    // {
+    //     if (targetedCell - size >= 0)
+    //     {
+    //         if(!filledCells[targetedCell])
+    //         {
+    //             EmptyCell(targetedCell);
+    //         }
+    //         targetedCell = targetedCell - size;
+    //         if(!filledCells[targetedCell])
+    //         {
+    //             SelectCell(targetedCell);
+    //         }
+    //     }
+    // }
+    // public void right()
+    // {
+    //     if (targetedCell + size < numCells)
+    //     {
+    //         if(!filledCells[targetedCell])
+    //         {
+    //             EmptyCell(targetedCell);
+    //         }
+    //         targetedCell += size;
+    //         if(!filledCells[targetedCell])
+    //         {
+    //             SelectCell(targetedCell);
+    //         }
+    //     }
+    // }
+
     private void GenerateNewLevel()
     {
+        levelTransition = true;
         if (levelsCompleted < levels[0])
         {
             ShowPuzzle(1, 1);
@@ -175,6 +205,7 @@ public class WU_Manager : MonoBehaviour
         } else
         {
             Debug.Log("YOU WON THE ENTIRE PUZZLE");
+            StartCoroutine(EndCycle());
         }
     }
 
@@ -207,9 +238,9 @@ public class WU_Manager : MonoBehaviour
         }
 
         int i = 0;
-        for (int x = 0; x < size; x++)
+        for (int y = 0; y < size; y++)
         {
-            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
             {
                 Vector3 deltaPos = new Vector3(x*step, y*step, 0);
                 if (cellsToFill[i])
@@ -220,6 +251,8 @@ public class WU_Manager : MonoBehaviour
                 ++i;
             }
         }
+        
+        StartCoroutine(BlinkCells());
     }
 
     // Gives all cells the empty sprite
@@ -232,14 +265,54 @@ public class WU_Manager : MonoBehaviour
             EmptyCell(child);
         }
     }
-    private void BlinkCells()
+
+    private IEnumerator EndCycle()
     {
-        SelectCell(0);
-        targetedCell = 0;
-        for (int child = 1; child < transform.childCount; child++)
+        audioSource.loop = false;
+        while (audioSource.isPlaying) {
+            yield return new WaitForEndOfFrame();
+        }
+        audioSource.clip = endClip;
+        audioSource.Play();
+        while (audioSource.isPlaying) {
+            yield return new WaitForEndOfFrame();
+        }
+        // TODO FADE TO CUTSCENE
+        Debug.Log("FADE");
+    }
+    private IEnumerator BlinkCells()
+    {
+        int numChildren = transform.childCount;
+        for (int child = 0; child < numChildren; child++)
         {
             EmptyCell(child);
         }
+        yield return new WaitForSeconds(0.2f);
+        for (int child = 0; child < numChildren; child++)
+        {
+            if (cellsToFill[child])
+                FillCell(child);
+        }
+        yield return new WaitForSeconds(0.5f);
+        for (int child = 0; child < numChildren; child++)
+        {
+            EmptyCell(child);
+        }
+        yield return new WaitForSeconds(0.5f);
+        for (int child = 0; child < numChildren; child++)
+        {
+            if (cellsToFill[child])
+                FillCell(child);
+        }
+        yield return new WaitForSeconds(0.5f);
+        for (int child = 0; child < numChildren; child++)
+        {
+            EmptyCell(child);
+        }
+        yield return new WaitForSeconds(0.5f);
+        SelectCell(0);
+        targetedCell = 0;
+        levelTransition = false;
     }
 
     private void EmptyCell(int cell)
