@@ -36,6 +36,9 @@ public class DuckPuzzleManager : MonoBehaviour
     [SerializeField] private AudioSource audioPlayer;
     [SerializeField] private AudioClip winSFX;
     [SerializeField] private AudioClip looseSFX;
+    [SerializeField] private AudioClip enterSFX;
+    [SerializeField] private AudioClip incrementSFX;
+    [SerializeField] private AudioClip showRulesSFX;
     [SerializeField] private Animation cutscene;
     [SerializeField] private Color green;
     [SerializeField] private Color red;
@@ -75,6 +78,7 @@ public class DuckPuzzleManager : MonoBehaviour
     public void ShowRules()
     {
         if (gameDone) return;
+        audioPlayer.PlayOneShot(showRulesSFX, 1);
         if (doneWithTutorial && failedTutorial)
         {
             if (!rulesScreenShowing)
@@ -92,6 +96,7 @@ public class DuckPuzzleManager : MonoBehaviour
     public void IncrementCounter()
     {
         if (gameDone) return;
+        audioPlayer.PlayOneShot(incrementSFX, 1);
         ++count;
         counterText.text = "Bread: " + count;
     }
@@ -115,6 +120,7 @@ public class DuckPuzzleManager : MonoBehaviour
     public void Enter()
     {
         if (gameDone) return;
+        audioPlayer.PlayOneShot(enterSFX, 1);
         if (rulesScreenShowing || failureScreenShowing)
         {
             failureMessage.SetActive(false);
@@ -130,6 +136,7 @@ public class DuckPuzzleManager : MonoBehaviour
             // The bread number is correct
             Debug.Log("The duck(s) are happy!");
             ++level;
+            audioPlayer.PlayOneShot(winSFX);
             results.sprite = justRight;
             results.color = green;
             if (levels.Length > level) {

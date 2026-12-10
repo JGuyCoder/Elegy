@@ -1153,7 +1153,7 @@ Animation:
   m_Animations:
   - {fileID: 7400000, guid: 072e5cd134bbeb6488529903261f6b4a, type: 2}
   m_WrapMode: 0
-  m_PlayAutomatically: 1
+  m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_UpdateMode: 0
   m_CullingType: 0
@@ -2269,8 +2269,11 @@ MonoBehaviour:
   regDuck: {fileID: 1692780801858643551, guid: d1caef26f01a94f44b7b88c3a1a23708, type: 3}
   smallDuck: {fileID: 718972118057435700, guid: db7262c248486144483de400440859c7, type: 3}
   audioPlayer: {fileID: 726160586}
-  winSFX: {fileID: 0}
-  looseSFX: {fileID: 0}
+  winSFX: {fileID: 8300000, guid: af3383ac1d4f56446aaeecc305d108f3, type: 3}
+  looseSFX: {fileID: 8300000, guid: 8d73a33386786d54aa973ca4d05d0537, type: 3}
+  enterSFX: {fileID: 8300000, guid: 29d40b39ed2707c4b81f73da41485409, type: 3}
+  incrementSFX: {fileID: 8300000, guid: 01f0d4b7cb8002941a8f66d7c9d015f5, type: 3}
+  showRulesSFX: {fileID: 8300000, guid: 9a2436313a350af4e98310b7e1b7a676, type: 3}
   cutscene: {fileID: 1210284700}
   green: {r: 0.03980048, g: 0.38679248, b: 0.0018244971, a: 1}
   red: {r: 0.5566038, g: 0.29405484, b: 0.29405484, a: 1}
