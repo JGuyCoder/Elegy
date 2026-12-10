@@ -423,7 +423,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: B4
+  m_text: '[U]'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
@@ -550,6 +550,9 @@ MonoBehaviour:
   alarmBlast: {fileID: 8300000, guid: 396e792f6c24a8a489ba5cf917825094, type: 3}
   mechanicalClunk: {fileID: 8300000, guid: 0267d5e5bc1eb494d9bbbdc766c71506, type: 3}
   endClip: {fileID: 8300000, guid: e8f1249ecfdef4c4fa8d4b94e231e7e6, type: 3}
+  incrementSFX: {fileID: 8300000, guid: 29d40b39ed2707c4b81f73da41485409, type: 3}
+  selectSFX: {fileID: 8300000, guid: 01f0d4b7cb8002941a8f66d7c9d015f5, type: 3}
+  enterSFX: {fileID: 8300000, guid: 2770f640ef8447540831c95acbbc4224, type: 3}
   levels: 01000000020000000300000005000000070000000900000001000000i
   levelsCompleted: 0
   targetedCell: 0
@@ -1133,7 +1136,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: G4
+  m_text: '[T]'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
@@ -1596,7 +1599,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: E4
+  m_text: '[E]'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
   m_sharedMaterial: {fileID: 6874071970642792243, guid: 168776b6d283d62449b442bc43a396a1, type: 2}
