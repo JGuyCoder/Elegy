@@ -8,6 +8,7 @@ public class WU_Controlls : MonoBehaviour
     private WU_Manager manager;
     [SerializeField] private TextMeshProUGUI selectText;
     [SerializeField] private TextMeshProUGUI enterText;
+    [SerializeField] private string increment;
     [SerializeField] private string up;
     [SerializeField] private string down;
     [SerializeField] private string left;
@@ -20,8 +21,8 @@ public class WU_Controlls : MonoBehaviour
     {
         playerInput = GetComponent<PlayerInput>();
         manager = GetComponent<WU_Manager>();
-        selectKey = RandomKey();
-        enterKey = RandomKey();
+        //selectKey = RandomKey();
+        //enterKey = RandomKey();
         enterText.text = enterKey;
         selectText.text = selectKey;
     }
@@ -47,31 +48,36 @@ public class WU_Controlls : MonoBehaviour
             if (name.Equals(enterKey))
             {
                 manager.Enter();
-                enterKey = RandomKey();
-                enterText.text = enterKey;
+                //enterKey = RandomKey();
+                //enterText.text = enterKey;
             }
             else if (name.Equals(selectKey))
             {
                 manager.Select();
-                selectKey = RandomKey();
-                selectText.text = selectKey;
+                //selectKey = RandomKey();
+                //selectText.text = selectKey;
             }
-            else if (name.Equals(up))
+            else if (name.Equals(increment))
             {
-                manager.up();
+                manager.increment();
             }
-            else if (name.Equals(down))
-            {
-                manager.down();
-            }
-            else if (name.Equals(left))
-            {
-                manager.left();
-            }
-            else if (name.Equals(right))
-            {
-                manager.right();
-            }
+            
+            // else if (name.Equals(up))
+            // {
+            //     manager.up();
+            // }
+            // else if (name.Equals(down))
+            // {
+            //     manager.down();
+            // }
+            // else if (name.Equals(left))
+            // {
+            //     manager.left();
+            // }
+            // else if (name.Equals(right))
+            // {
+            //     manager.right();
+            // }
         }
 
     }
