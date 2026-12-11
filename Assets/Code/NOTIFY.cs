@@ -19,7 +19,7 @@ public class NOTIFY : MonoBehaviour
     public AudioClip clipC4;
     void Start()
     {
-        
+        StartCoroutine(doTheThing("Reminder: Start working on music"));
     }
 
     // Update is called once per frame
@@ -44,8 +44,8 @@ public class NOTIFY : MonoBehaviour
             timer += Time.deltaTime;
             
         }
-        animtor.Play("SlideUp");
-        running = false;
+        // animtor.Play("SlideUp");
+        // running = false;
     }
 
     public void C4(InputAction.CallbackContext context)

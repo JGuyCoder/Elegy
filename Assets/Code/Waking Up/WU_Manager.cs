@@ -287,7 +287,7 @@ public class WU_Manager : MonoBehaviour
         while (audioSource.isPlaying) {
             yield return new WaitForEndOfFrame();
         }
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
     private IEnumerator BlinkCells()
     {
