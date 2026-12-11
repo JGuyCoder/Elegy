@@ -8,7 +8,14 @@ public class Title : MonoBehaviour
     public Material material, otherMaterial, bottomMaterial;
     [SerializeField] private Animation fader;
     public GameObject hourHand, minuteHand, clock;
+    public AudioSource source;
+    public AudioClip loop, ending;
 
+
+    void Start()
+    {
+        source.Play();
+    }
     void Update()
     {
         offset.x -= flowSpeed * Time.deltaTime;
@@ -27,6 +34,8 @@ public class Title : MonoBehaviour
     public void StartGame()
     {
         fader.Play();
+        source.Stop();
+        source.PlayOneShot(ending);
         Invoke("goToFirstPuzzle", 3);
     }
 
