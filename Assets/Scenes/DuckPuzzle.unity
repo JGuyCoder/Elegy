@@ -619,7 +619,11 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 2851273607502626826
+    - rid: 2851273607502626826
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -2401,6 +2405,8 @@ MonoBehaviour:
   count: 0
   failNum: 0
   marginForFailure: 20
+  puzzleScaleX: 0.7
+  puzzleScaleY: 0.7
   level: 0
   levelBread: 0
   doneWithTutorial: 0

@@ -48,6 +48,9 @@ public class DuckPuzzleManager : MonoBehaviour
     public int count;
     public int failNum;
     public int marginForFailure = 20;
+    // scales is percent of screen size for spawning range
+    public float puzzleScaleX = 1;
+    public float puzzleScaleY = 1;
     public int level;
     public int levelBread;
     public bool doneWithTutorial;
@@ -247,8 +250,8 @@ public class DuckPuzzleManager : MonoBehaviour
             messageText.text = "";
         levelBread = 0;
 
-        float xmax = Camera.main.orthographicSize * Camera.main.aspect; //* 2 * Camera.main.aspect;// aspectRatio;//Display.main.systemWidth;
-        float ymax = Camera.main.orthographicSize;
+        float xmax = Camera.main.orthographicSize * Camera.main.aspect * puzzleScaleX; //* 2 * Camera.main.aspect;// aspectRatio;//Display.main.systemWidth;
+        float ymax = Camera.main.orthographicSize * puzzleScaleY;
 
         int numGroups = m_level.groups.Length;
         float xstep = 2*xmax/(numGroups + 1);
@@ -327,8 +330,8 @@ public class DuckPuzzleManager : MonoBehaviour
             messageText.text = "";
         levelBread = 0;
 
-        float xmax = Camera.main.orthographicSize * Camera.main.aspect;
-        float ymax = Camera.main.orthographicSize;
+        float xmax = Camera.main.orthographicSize * Camera.main.aspect * puzzleScaleX;
+        float ymax = Camera.main.orthographicSize * puzzleScaleY;
 
         int numGroups = m_level.groups.Length;
         float xstep = 2*xmax/(numGroups + 1);
