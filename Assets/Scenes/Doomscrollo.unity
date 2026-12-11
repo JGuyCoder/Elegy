@@ -827,7 +827,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 2.21
+      scalar: 3.4
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -1238,7 +1238,7 @@ ParticleSystem:
           inWeight: 0.33333334
           outWeight: 0.17334422
         - serializedVersion: 3
-          time: 0.21526945
+          time: 0.42458618
           value: 1
           inSlope: 1.016228
           outSlope: 1.016228
@@ -3425,7 +3425,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 2.21
+      scalar: 3.4
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -3836,7 +3836,7 @@ ParticleSystem:
           inWeight: 0.33333334
           outWeight: 0.17334422
         - serializedVersion: 3
-          time: 0.21526945
+          time: 0.42458618
           value: 1
           inSlope: 1.016228
           outSlope: 1.016228
