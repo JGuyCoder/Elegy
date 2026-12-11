@@ -23,8 +23,8 @@ public class WU_Controlls : MonoBehaviour
         manager = GetComponent<WU_Manager>();
         //selectKey = RandomKey();
         //enterKey = RandomKey();
-        enterText.text = enterKey;
-        selectText.text = selectKey;
+        //enterText.text = enterKey;
+        //selectText.text = selectKey;
     }
 
     private void OnEnable()
@@ -83,12 +83,12 @@ public class WU_Controlls : MonoBehaviour
     }
 
     // Randomize increment key from viable keys
-    private string RandomKey()
-    {
-        string newKey = enterKey;
-        while (newKey == enterKey || newKey == selectKey) {
-            newKey = viableKeys[Random.Range(0,viableKeys.Length - 1)];
-        }
-        return newKey;
-    }
+    // private string RandomKey()
+    // {
+    //     string newKey = enterKey;
+    //     while (newKey == enterKey || newKey == selectKey) {
+    //        newKey = viableKeys[Random.Range(0,viableKeys.Length - 1)];
+    //     }
+    //     return newKey;
+    // }
 }
