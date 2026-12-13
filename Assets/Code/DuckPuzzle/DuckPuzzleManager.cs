@@ -48,6 +48,9 @@ public class DuckPuzzleManager : MonoBehaviour
     public int count;
     public int failNum;
     public int marginForFailure = 20;
+    // scales is percent of screen size for spawning range
+    public float puzzleScaleX = 1;
+    public float puzzleScaleY = 1;
     public int level;
     public int levelBread;
     public bool doneWithTutorial;
@@ -247,8 +250,8 @@ public class DuckPuzzleManager : MonoBehaviour
             messageText.text = "";
         levelBread = 0;
 
-        float xmax = Camera.main.orthographicSize * Camera.main.aspect; //* 2 * Camera.main.aspect;// aspectRatio;//Display.main.systemWidth;
-        float ymax = Camera.main.orthographicSize;
+        float xmax = Camera.main.orthographicSize * Camera.main.aspect * puzzleScaleX; //* 2 * Camera.main.aspect;// aspectRatio;//Display.main.systemWidth;
+        float ymax = Camera.main.orthographicSize * puzzleScaleY;
 
         int numGroups = m_level.groups.Length;
         float xstep = 2*xmax/(numGroups + 1);
@@ -279,7 +282,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
                 float ypos = ymax - ystep*duckSpawnIndex;
                 Vector3 duckPos = new Vector3(xpos + UnityEngine.Random.Range(-0.5f,0.5f), ypos, 0);
-                Instantiate(bigDuck, duckPos, transform.rotation, duckHolder);
+                Instantiate(bigDuck, duckPos, transform.rotation, duckHolder).GetComponentInChildren<SpriteRenderer>().sortingOrder = duckSpawnIndex + 1;
             }
             for (int i = 0; i < group.regularDucks; i++)
             {
@@ -290,7 +293,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
                 float ypos = ymax - ystep*duckSpawnIndex;
                 Vector3 duckPos = new Vector3(xpos + UnityEngine.Random.Range(-0.5f,0.5f), ypos, 0);
-                Instantiate(regDuck, duckPos, transform.rotation, duckHolder);
+                Instantiate(regDuck, duckPos, transform.rotation, duckHolder).GetComponentInChildren<SpriteRenderer>().sortingOrder = duckSpawnIndex + 1;
             }
             for (int i = 0; i < group.smallDucks; i++)
             {
@@ -301,7 +304,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
                 float ypos = ymax - ystep*duckSpawnIndex;
                 Vector3 duckPos = new Vector3(xpos + UnityEngine.Random.Range(-0.5f,0.5f), ypos, 0);
-                Instantiate(smallDuck, duckPos, transform.rotation, duckHolder);
+                Instantiate(smallDuck, duckPos, transform.rotation, duckHolder).GetComponentInChildren<SpriteRenderer>().sortingOrder = duckSpawnIndex + 1;
             }
 
             ApplyPuzzleLogic(totalDucksInGroup, group.smallDucks, group.bigDucks);
@@ -327,8 +330,8 @@ public class DuckPuzzleManager : MonoBehaviour
             messageText.text = "";
         levelBread = 0;
 
-        float xmax = Camera.main.orthographicSize * Camera.main.aspect;
-        float ymax = Camera.main.orthographicSize;
+        float xmax = Camera.main.orthographicSize * Camera.main.aspect * puzzleScaleX;
+        float ymax = Camera.main.orthographicSize * puzzleScaleY;
 
         int numGroups = m_level.groups.Length;
         float xstep = 2*xmax/(numGroups + 1);
@@ -371,7 +374,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
                             float ypos = ymax - ystep*duckSpawnIndex;
                             Vector3 duckPos = new Vector3(xpos + UnityEngine.Random.Range(-0.5f,0.5f), ypos, 0);
-                            Instantiate(bigDuck, duckPos, transform.rotation, duckHolder).GetComponentInChildren<SpriteRenderer>().sortingOrder = duckSpawnIndex;
+                            Instantiate(bigDuck, duckPos, transform.rotation, duckHolder).GetComponentInChildren<SpriteRenderer>().sortingOrder = duckSpawnIndex + 1;
                         }
                         break;
                     case 2:
@@ -385,7 +388,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
                             float ypos = ymax - ystep*duckSpawnIndex;
                             Vector3 duckPos = new Vector3(xpos + UnityEngine.Random.Range(-0.5f,0.5f), ypos, 0);
-                            Instantiate(regDuck, duckPos, transform.rotation, duckHolder).GetComponentInChildren<SpriteRenderer>().sortingOrder = duckSpawnIndex;
+                            Instantiate(regDuck, duckPos, transform.rotation, duckHolder).GetComponentInChildren<SpriteRenderer>().sortingOrder = duckSpawnIndex + 1;
                         }
                         break;
                     case 3:
@@ -399,7 +402,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
                             float ypos = ymax - ystep*duckSpawnIndex;
                             Vector3 duckPos = new Vector3(xpos + UnityEngine.Random.Range(-0.5f,0.5f), ypos, 0);
-                            Instantiate(smallDuck, duckPos, transform.rotation, duckHolder).GetComponentInChildren<SpriteRenderer>().sortingOrder = duckSpawnIndex;
+                            Instantiate(smallDuck, duckPos, transform.rotation, duckHolder).GetComponentInChildren<SpriteRenderer>().sortingOrder = duckSpawnIndex + 1;
                         }
                         break;
                 }
