@@ -22,6 +22,7 @@ public class DuckPuzzleManager : MonoBehaviour
     }
     [SerializeField] private TextMeshProUGUI counterText;
     [SerializeField] private TextMeshProUGUI messageText;
+    [SerializeField] private GameObject messageBG;
     [SerializeField] private GameObject failureMessage;
     [SerializeField] private GameObject rulesMessage;
     [SerializeField] private SpriteRenderer results;
@@ -75,7 +76,7 @@ public class DuckPuzzleManager : MonoBehaviour
 
     private void EndPuzzle()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex+1);
+        SceneManager.LoadScene(0);
     }
 
     public void ShowRules()
@@ -199,6 +200,13 @@ public class DuckPuzzleManager : MonoBehaviour
             if (level < levels.Length) {
                 placeDucks(levels[level]);
                 messageText.text = levels[level].message;
+                if (levels[level].message.Equals(""))
+                {
+                    messageBG.SetActive(false);
+                } else
+                {
+                    messageBG.SetActive(true);
+                }
             } else  {
                 RandomizeLevel();
                 placeDucksRandom(randomLevel);
@@ -248,6 +256,13 @@ public class DuckPuzzleManager : MonoBehaviour
             messageText.text = m_level.message;
         else
             messageText.text = "";
+        if (messageText.text.Equals(""))
+        {
+            messageBG.SetActive(false);
+        } else
+        {
+            messageBG.SetActive(true);
+        }
         levelBread = 0;
 
         float xmax = Camera.main.orthographicSize * Camera.main.aspect * puzzleScaleX; //* 2 * Camera.main.aspect;// aspectRatio;//Display.main.systemWidth;
@@ -324,10 +339,7 @@ public class DuckPuzzleManager : MonoBehaviour
         // Set up next level (init variables, instantiate ducks)
         count = 0;
         counterText.text = "Bread: " + count;
-        if (!m_level.showMessageAfterFail)
-            messageText.text = m_level.message;
-        else
-            messageText.text = "";
+
         levelBread = 0;
 
         float xmax = Camera.main.orthographicSize * Camera.main.aspect * puzzleScaleX;
