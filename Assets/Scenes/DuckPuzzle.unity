@@ -2337,6 +2337,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DuckPuzzleManager
   counterText: {fileID: 1603095965}
   messageText: {fileID: 710795961}
+  messageBG: {fileID: 1435499852}
   failureMessage: {fileID: 157574970}
   rulesMessage: {fileID: 1938064278}
   results: {fileID: 913287302}
